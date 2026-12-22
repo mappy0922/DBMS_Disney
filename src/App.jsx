@@ -1,7 +1,196 @@
-export default function App() {
-    return (
-        <div>
-            <h1>Hello, World!</h1>
-        </div>
-    );
+import { useEffect, useMemo, useState } from "react";
+import "./styles.css";
+
+const initialCharacters = [
+  { id: 1, name: "エルサ", film: "アナと雪の女王", voice: "松たか子", kind: "人間", traits: "責任感が強い・魔法", scene: "レット・イット・ゴーを歌う場面", color: "ice", emoji: "❄️", description: "氷の魔法を持つアレンデール王国の女王。" },
+  { id: 2, name: "アナ", film: "アナと雪の女王", voice: "神田沙也加", kind: "人間", traits: "勇敢・前向き", scene: "姉を探して雪山へ向かう場面", color: "rose", emoji: "🌷", description: "姉エルサを大切に思う、明るく行動的な王女。" },
+  { id: 3, name: "ラプンツェル", film: "塔の上のラプンツェル", voice: "中川翔子", kind: "人間", traits: "好奇心旺盛・絵が好き", scene: "ランタンが空に浮かぶ場面", color: "lavender", emoji: "🌼", description: "長い髪に不思議な力を秘めたプリンセス。" },
+  { id: 4, name: "ミッキーマウス", film: "ファンタジア", voice: "星野貴紀", kind: "ミッキーマウス", traits: "陽気・いたずら好き", scene: "魔法使いの弟子の場面", color: "gold", emoji: "✨", description: "世界中で愛される、冒険好きなマウス。" },
+  { id: 5, name: "シンバ", film: "ライオン・キング", voice: "賀来賢人", kind: "ライオン", traits: "勇敢・仲間思い", scene: "プライド・ロックへ帰る場面", color: "sunset", emoji: "🦁", description: "仲間とともに成長し、王国を取り戻すライオン。" },
+  { id: 6, name: "アリエル", film: "リトル・マーメイド", voice: "豊原江理佳", kind: "人魚", traits: "好奇心旺盛・歌好き", scene: "海の上の世界に憧れる場面", color: "ocean", emoji: "🧜‍♀️", description: "人間の世界に憧れる、海の王女。" },
+];
+const initialGoods = [
+  { id: 1, name: "エルサ ぬいぐるみ", character: "エルサ", category: "ぬいぐるみ", price: "¥3,200", store: "Disney Store", status: "販売中", emoji: "🧸" },
+  { id: 2, name: "アナと雪の女王 アートブック", character: "エルサ", category: "書籍", price: "¥2,750", store: "オンラインショップ", status: "販売中", emoji: "📚" },
+  { id: 3, name: "ラプンツェル キーホルダー", character: "ラプンツェル", category: "雑貨", price: "¥1,400", store: "Disney Store", status: "残りわずか", emoji: "🔑" },
+  { id: 4, name: "ミッキー クラシックフィギュア", character: "ミッキーマウス", category: "フィギュア", price: "¥4,800", store: "Disney Store", status: "販売中", emoji: "🎁" },
+  { id: 5, name: "シンバ ぬいぐるみ", character: "シンバ", category: "ぬいぐるみ", price: "¥2,900", store: "パークショップ", status: "販売終了", emoji: "🧸" },
+  { id: 6, name: "アリエル マグカップ", character: "アリエル", category: "食器", price: "¥1,900", store: "オンラインショップ", status: "販売中", emoji: "☕" },
+];
+const starterCollections = [{ id: 1, name: "だいすきなプリンセス", ids: [1, 2, 3], emoji: "👑" }, { id: 2, name: "いつか会いたい", ids: [4, 5, 6], emoji: "✨" }];
+const read = (key, fallback) => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } };
+
+function App() {
+  const [characters, setCharacters] = useState([]);
+  const [charactersLoading, setCharactersLoading] = useState(true);
+  const [charactersError, setCharactersError] = useState("");
+  const [goods, setGoods] = useState(() => read("storybook.goods", initialGoods));
+  const [favorites, setFavorites] = useState(() => read("storybook.favorites", [1, 3]));
+  const [collections, setCollections] = useState(() => read("storybook.collections", starterCollections));
+  const [userGoods, setUserGoods] = useState(() => read("storybook.userGoods", {}));
+  const [reviews, setReviews] = useState(() => read("storybook.reviews", []));
+  const [votes, setVotes] = useState(() => read("storybook.votes", {}));
+  const [active, setActive] = useState("characters");
+  const [selected, setSelected] = useState(null);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("すべて");
+  const [admin, setAdmin] = useState(false);
+  const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState({});
+  const [toast, setToast] = useState("");
+  const [memo, setMemo] = useState(() => read("storybook.memo", {}));
+  const [reviewText, setReviewText] = useState("");
+  const [reviewRating, setReviewRating] = useState(5);
+  const [tagText, setTagText] = useState("");
+  const [userTags, setUserTags] = useState(() => read("storybook.tags", {}));
+  const [quizScore, setQuizScore] = useState(null);
+  const [quizAnswer, setQuizAnswer] = useState("");
+  const [quizQuestion, setQuizQuestion] = useState(0);
+  const [sceneVotes, setSceneVotes] = useState(() => read("storybook.sceneVotes", {}));
+
+  const persist = (key, setter) => value => { setter(value); localStorage.setItem(`storybook.${key}`, JSON.stringify(value)); };
+  const saveGoods = persist("goods", setGoods);
+  const saveFavorites = persist("favorites", setFavorites);
+  const saveCollections = persist("collections", setCollections);
+  const saveUserGoods = persist("userGoods", setUserGoods);
+  const saveReviews = persist("reviews", setReviews);
+  const saveVotes = persist("votes", setVotes);
+  const saveMemo = persist("memo", setMemo);
+  const saveTags = persist("tags", setUserTags);
+  const saveSceneVotes = persist("sceneVotes", setSceneVotes);
+  const normalizeCharacter = row => {
+    const sample = initialCharacters.find(item => item.name === row.name);
+    return {
+      id: row.character_id,
+      name: row.name,
+      description: row.description || "",
+      traits: row.personality || "",
+      personality: row.personality || "",
+      film: sample?.film || "作品未登録",
+      voice: sample?.voice || "未登録",
+      kind: sample?.kind || "未分類",
+      scene: sample?.scene || "登場シーン未登録",
+      emoji: sample?.emoji || "✨",
+      color: sample?.color || "ice",
+    };
+  };
+  const requestJson = async (url, options) => {
+    const response = await fetch(url, options);
+    if (response.status === 204) return null;
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || `APIエラー (${response.status})`);
+    return body;
+  };
+  const loadCharacters = async () => {
+    setCharactersLoading(true);
+    setCharactersError("");
+    try {
+      const rows = await requestJson("/api/characters");
+      setCharacters(rows.map(normalizeCharacter));
+    } catch (error) {
+      setCharactersError(error.message || "キャラクターを読み込めませんでした。");
+    } finally {
+      setCharactersLoading(false);
+    }
+  };
+  useEffect(() => { loadCharacters(); }, []);
+  const notify = message => { setToast(message); window.setTimeout(() => setToast(""), 2200); };
+  const types = ["すべて", ...new Set(characters.map(item => item.kind))];
+  const filteredCharacters = useMemo(() => characters.filter(item => `${item.name} ${item.film} ${item.voice} ${item.kind} ${item.traits} ${item.scene}`.toLowerCase().includes(query.toLowerCase()) && (filter === "すべて" || item.kind === filter)), [characters, query, filter]);
+  const current = characters.find(item => item.id === selected);
+  const relatedGoods = character => goods.filter(item => item.character === character?.name);
+  const addToCollection = id => {
+    if (!collections.length) { const created = [{ id: Date.now(), name: "お気に入りコレクション", ids: [id], emoji: "✨" }]; saveCollections(created); notify("コレクションを作りました"); return; }
+    const target = collections[0]; saveCollections(collections.map(item => item.id === target.id ? { ...item, ids: item.ids.includes(id) ? item.ids : [...item.ids, id] } : item)); notify(`「${target.name}」に追加しました`);
+  };
+  const toggleFavorite = id => { saveFavorites(favorites.includes(id) ? favorites.filter(value => value !== id) : [...favorites, id]); notify(favorites.includes(id) ? "お気に入りから外しました" : "お気に入りに登録しました"); };
+  const setGoodsStatus = (id, status) => { const next = { ...userGoods, [id]: userGoods[id] === status ? null : status }; saveUserGoods(next); notify(status === "want" ? "欲しいものリストを更新しました" : "コレクションを更新しました"); };
+  const openForm = (type, item = null) => { setEditing({ type, id: item?.id }); setForm(item ? { ...item } : type === "character" ? { name: "", film: "", voice: "", kind: "人間", traits: "", scene: "", description: "", emoji: "✨", color: "ice" } : { name: "", character: characters[0]?.name || "", category: "雑貨", price: "¥0", store: "Disney Store", status: "販売中", emoji: "🎁" }); };
+  const submitForm = async event => {
+    event.preventDefault();
+    if (editing.type === "character") {
+      try {
+        const body = { name: form.name, description: form.description || null, personality: form.personality ?? form.traits ?? null };
+        await requestJson(editing.id ? `/api/characters/${editing.id}` : "/api/characters", {
+          method: editing.id ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        await loadCharacters();
+        setEditing(null);
+        notify("キャラクター情報をDBに保存しました");
+      } catch (error) {
+        setCharactersError(error.message || "保存に失敗しました。");
+      }
+      return;
+    }
+    saveGoods(editing.id ? goods.map(item => item.id === editing.id ? { ...form, id: item.id } : item) : [...goods, { ...form, id: Date.now() }]);
+    setEditing(null); notify("グッズ情報を保存しました");
+  };
+  const removeItem = async (type, id) => {
+    if (type === "character") {
+      try {
+        await requestJson(`/api/characters/${id}`, { method: "DELETE" });
+        await loadCharacters();
+        saveFavorites(favorites.filter(value => value !== id));
+        if (selected === id) setSelected(null);
+        notify("キャラクターをDBから削除しました");
+      } catch (error) {
+        setCharactersError(error.message || "削除に失敗しました。");
+      }
+      return;
+    }
+    saveGoods(goods.filter(item => item.id !== id));
+    const next = { ...userGoods };
+    delete next[id];
+    saveUserGoods(next);
+    notify("グッズ情報を削除しました");
+  };
+  const addReview = event => { event.preventDefault(); if (!reviewText.trim()) return; saveReviews([{ id: Date.now(), target: selected, author: "あなた", text: reviewText.trim(), rating: reviewRating, date: new Date().toLocaleDateString("ja-JP") }, ...reviews]); setReviewText(""); notify("レビューを投稿しました"); };
+  const addTag = event => { event.preventDefault(); if (!tagText.trim() || !selected) return; saveTags({ ...userTags, [selected]: [...new Set([...(userTags[selected] || []), tagText.trim()])] }); setTagText(""); };
+  const answerQuiz = answer => { if (quizScore !== null) return; setQuizAnswer(answer); setQuizScore(answer === characters[quizQuestion % characters.length]?.name ? 1 : 0); };
+  const nextQuiz = () => { setQuizQuestion(quizQuestion + 1); setQuizScore(null); setQuizAnswer(""); };
+
+  return <div className="app-shell">
+    <aside className="sidebar">
+      <a className="brand" href="#home" onClick={event => { event.preventDefault(); setActive("characters"); setSelected(null); }}><span className="brand-mark">✦</span><span>STORYBOOK<small>THE CHARACTER ARCHIVE</small></span></a>
+      <div className="side-label">EXPLORE</div>
+      <nav className="nav-list">
+        {[{ id: "characters", icon: "✧", label: "キャラクター図鑑" }, { id: "favorites", icon: "♡", label: "お気に入り", count: favorites.length }, { id: "goods", icon: "◇", label: "グッズを探す" }, { id: "collection", icon: "▧", label: "マイコレクション" }, { id: "reviews", icon: "✎", label: "レビュー" }, { id: "quiz", icon: "✦", label: "キャラクタークイズ" }, { id: "scenes", icon: "◉", label: "シーン投票" }].map(item => <button key={item.id} className={`nav-item ${active === item.id ? "active" : ""}`} onClick={() => { setActive(item.id); setSelected(null); setQuery(""); }}><span className="nav-icon">{item.icon}</span>{item.label}{item.count > 0 && <span className="nav-count">{item.count}</span>}</button>)}
+      </nav>
+      <div className="sidebar-bottom"><div className="profile"><div className="avatar">A</div><div><b>ゲストユーザー</b><small>マイアーカイブ</small></div><span className="profile-more">···</span></div><button className={`admin-toggle ${admin ? "enabled" : ""}`} onClick={() => { setAdmin(!admin); setActive("admin"); setSelected(null); }}><span>⚙</span>{admin ? "管理モード ON" : "管理者モード"}<span className="toggle-dot" /></button></div>
+    </aside>
+    <main className="main-content">
+      <header className="topbar"><div className="breadcrumbs"><span>STORYBOOK</span><i>/</i><b>{selected ? current?.name : ({ characters: "図鑑", favorites: "お気に入り", goods: "グッズ", collection: "マイコレクション", reviews: "レビュー", quiz: "クイズ", scenes: "シーン投票", admin: "管理コンソール" }[active] || "図鑑")}</b></div><div className="top-actions"><span className="today">MY DISNEY ARCHIVE</span><button className="icon-button" aria-label="通知">♧<i /></button><div className="top-avatar">A</div></div></header>
+      <div className="page-wrap">
+        {charactersError && active !== "characters" && <div className="empty-panel" role="alert">{charactersError}<button className="text-link" onClick={loadCharacters}> 再読み込み</button></div>}
+        {active === "characters" && !selected && <>
+          <section className="hero"><div className="hero-copy"><div className="eyebrow"><span /> YOUR PERSONAL DISNEY ARCHIVE</div><h1>物語の世界へ、<br /><em>もう一度。</em></h1><p>大好きなキャラクターとの物語を、もっと近くに。<br />作品も、グッズも、あなたの「好き」もここに集めよう。</p><button className="hero-cta" onClick={() => document.getElementById("archive-list")?.scrollIntoView({ behavior: "smooth" })}>図鑑を見てみる <span>↘</span></button></div><div className="hero-art"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-moon">✦</div><div className="hero-spark spark-one">✧</div><div className="hero-spark spark-two">✦</div><div className="hero-character">❄</div><div className="hero-caption"><small>FEATURED CHARACTER</small><b>Elsa</b><span>FROZEN · 2013</span></div><div className="hero-note">「Let it go」<small>あの名シーンを、もう一度。</small></div></div><div className="hero-bottom"><span>01 — DISCOVER YOUR FAVORITES</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+          <section className="section-block" id="archive-list"><div className="section-heading"><div><div className="eyebrow muted">A WORLD OF WONDER</div><h2>キャラクター図鑑<span>CHARACTER ARCHIVE</span></h2></div><span className="result-count">全 {characters.length} キャラクター</span></div><div className="search-row"><label className="search-box"><span>⌕</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="名前・作品・声優・シーンから検索"/><kbd>⌘ K</kbd></label><select value={filter} onChange={event => setFilter(event.target.value)} aria-label="キャラクターの分類">{types.map(item => <option key={item}>{item}</option>)}</select><button className="filter-button" onClick={() => { setQuery(""); setFilter("すべて"); }}>↕<span>絞り込み</span></button></div>{charactersError && <div className="empty-panel" role="alert">{charactersError}<button className="text-link" onClick={loadCharacters}> 再読み込み</button></div>}{charactersLoading ? <div className="empty-panel">データベースからキャラクターを読み込み中…</div> : <CharacterGrid items={filteredCharacters} favorites={favorites} onSelect={setSelected} onFavorite={toggleFavorite}/>}</section>
+          <div className="inspiration-banner"><div className="banner-star">✧</div><div><small>YOUR STORY CONTINUES</small><h3>好きなキャラクターから、<br />映画とグッズの世界へ。</h3></div><button onClick={() => setActive("favorites")}>お気に入りを見る <span>→</span></button><span className="banner-decoration">✧</span></div>
+        </>}
+        {active === "characters" && selected && current && <CharacterDetail item={current} favorites={favorites} onFavorite={toggleFavorite} goods={relatedGoods(current)} userGoods={userGoods} onGoodsStatus={setGoodsStatus} collections={collections} onCollection={addToCollection} onBack={() => setSelected(null)} memo={memo[selected] || ""} onMemo={value => saveMemo({ ...memo, [selected]: value })} tags={userTags[selected] || []} tagText={tagText} setTagText={setTagText} addTag={addTag} reviews={reviews.filter(item => item.target === selected)} reviewText={reviewText} setReviewText={setReviewText} reviewRating={reviewRating} setReviewRating={setReviewRating} addReview={addReview} admin={admin} onEdit={() => openForm("character", current)} />}
+        {active === "favorites" && <><PageTitle eyebrow="SAVED WITH LOVE" title="お気に入り" subtitle="心に残るキャラクターたち。"/><div className="favorite-note">♡ <span>あなたのお気に入り <b>{favorites.length}</b> キャラクター</span></div><CharacterGrid items={characters.filter(item => favorites.includes(item.id))} favorites={favorites} onSelect={id => { setSelected(id); setActive("characters"); }} onFavorite={toggleFavorite}/><h3 className="subsection-title">お気に入りから見つける</h3><div className="related-summary"><div><span className="summary-icon">🎬</span><b>出演作品</b><small>お気に入りキャラクターの作品をチェック</small></div><div className="summary-tags">{[...new Set(characters.filter(item => favorites.includes(item.id)).map(item => item.film))].map(film => <button key={film} onClick={() => { setActive("characters"); setQuery(film); }}>{film} →</button>)}</div></div><div className="related-summary"><div><span className="summary-icon">🎁</span><b>関連グッズ</b><small>お気に入りキャラクターのグッズを探す</small></div><div className="summary-tags">{goods.filter(item => favorites.some(id => characters.find(character => character.id === id)?.name === item.character)).slice(0, 4).map(item => <button key={item.id} onClick={() => setActive("goods")}>{item.name} →</button>)}{!goods.some(item => favorites.some(id => characters.find(character => character.id === id)?.name === item.character)) && <span>関連グッズはまだありません</span>}</div></div></>}
+        {active === "goods" && <GoodsPage goods={goods} characters={characters} userGoods={userGoods} query={query} setQuery={setQuery} filter={filter} setFilter={setFilter} onStatus={setGoodsStatus} admin={admin} onAdd={() => openForm("goods")} onEdit={item => openForm("goods", item)} onDelete={id => removeItem("goods", id)} favorites={favorites}/>}
+        {active === "collection" && <><PageTitle eyebrow="YOUR LITTLE TREASURES" title="マイコレクション" subtitle="好きなキャラクターと、集めたいグッズをひとまとめに。"/><div className="collection-layout">{collections.map(collection => <div className="collection-card" key={collection.id}><div className="collection-top"><span>{collection.emoji}</span><button aria-label="コレクションメニュー">···</button></div><h3>{collection.name}</h3><p>{collection.ids.length} キャラクター · あなたのコレクション</p><div className="collection-faces">{collection.ids.map(id => characters.find(item => item.id === id)).filter(Boolean).slice(0, 5).map(item => <button key={item.id} className={`face ${item.color}`} onClick={() => { setSelected(item.id); setActive("characters"); }}>{item.emoji}</button>)}<button className="face add-face" onClick={() => setActive("characters")}>＋</button></div><button className="text-link" onClick={() => setActive("favorites")}>コレクションを開く →</button></div>)}<button className="new-collection" onClick={() => { const name = window.prompt("コレクション名を入力してください"); if (name?.trim()) { saveCollections([...collections, { id: Date.now(), name: name.trim(), ids: [], emoji: "✦" }]); notify("コレクションを作りました"); } }}><span>＋</span><b>新しいコレクション</b><small>自分だけのテーマでまとめよう</small></button></div><h3 className="subsection-title">グッズのコレクション</h3><div className="goods-grid">{goods.filter(item => userGoods[item.id] === "owned").map(item => <GoodsCard key={item.id} item={item} status={userGoods[item.id]} onStatus={setGoodsStatus} />)}{!goods.some(item => userGoods[item.id] === "owned") && <div className="empty-panel">まだ所持グッズがありません。グッズ一覧からコレクションに追加できます。</div>}</div></>}
+        {active === "reviews" && <><PageTitle eyebrow="SHARE YOUR THOUGHTS" title="みんなのレビュー" subtitle="作品やキャラクターへの想いを共有しよう。"/><div className="review-layout"><div className="review-intro"><span>✎</span><h3>物語の余韻を<br />言葉にしてみよう。</h3><p>お気に入りの作品やキャラクターについて、あなたの感想を聞かせてください。</p></div><div className="review-list">{reviews.length ? reviews.map(item => <div className="review-item" key={item.id}><div className="review-item-top"><div className="avatar">{item.author[0]}</div><div><b>{item.author}</b><small>{characters.find(character => character.id === item.target)?.name || "作品レビュー"} · {item.date}</small></div><span className="stars">{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</span></div><p>{item.text}</p></div>) : <div className="empty-panel">まだレビューはありません。キャラクター詳細から感想を投稿してみましょう。</div>}</div></div><div className="review-prompt">作品やグッズのレビューは、関連する詳細ページから投稿できます。<button onClick={() => setActive("characters")}>図鑑を見る →</button></div></>}
+        {active === "quiz" && <><PageTitle eyebrow="A LITTLE STORY QUIZ" title="キャラクタークイズ" subtitle="作品の世界を思い出しながらチャレンジ。"/><div className="quiz-card"><div className="quiz-number">QUESTION {String(quizQuestion + 1).padStart(2, "0")} <span>· キャラクター編</span></div><div className="quiz-art">✦</div><h2>「{characters[quizQuestion % characters.length]?.scene}」<br />で知られるキャラクターは？</h2><div className="quiz-options">{[...characters.slice(quizQuestion % characters.length), ...characters.slice(0, quizQuestion % characters.length)].slice(0, 4).map(item => <button key={item.id} className={quizAnswer === item.name ? (item.id === characters[quizQuestion % characters.length]?.id ? "correct" : "incorrect") : ""} onClick={() => answerQuiz(item.name)}>{item.name}<span>→</span></button>)}</div>{quizScore !== null && <div className="quiz-result">{quizScore ? "正解です！✨" : `答えは「${characters[quizQuestion % characters.length]?.name}」でした。`}<button onClick={nextQuiz}>次の問題 →</button></div>}</div></>}
+        {active === "scenes" && <><PageTitle eyebrow="ICONIC MOMENTS" title="名シーン投票" subtitle="あなたの心に残るシーンに一票を。"/><div className="scene-list">{characters.map(item => <div className="scene-vote-card" key={item.id}><span className={`scene-emoji ${item.color}`}>{item.emoji}</span><div><small>{item.film} · {item.name}</small><h3>{item.scene}</h3><p>{item.description}</p></div><div className="vote-side"><span>♡ {sceneVotes[item.id] || 0}</span><button className={sceneVotes[`${item.id}-voted`] ? "voted" : ""} onClick={() => { if (!sceneVotes[`${item.id}-voted`]) { const next = { ...sceneVotes, [item.id]: (sceneVotes[item.id] || 0) + 1, [`${item.id}-voted`]: true }; saveSceneVotes(next); notify("投票しました"); } else notify("投票済みです"); }}>投票する</button></div></div>)}</div></>}
+        {active === "admin" && <AdminPage characters={characters} goods={goods} onAddCharacter={() => openForm("character")} onAddGoods={() => openForm("goods")} onEditCharacter={item => openForm("character", item)} onEditGoods={item => openForm("goods", item)} onDeleteCharacter={id => removeItem("character", id)} onDeleteGoods={id => removeItem("goods", id)} reviews={reviews} onDeleteReview={id => { saveReviews(reviews.filter(item => item.id !== id)); notify("レビューを削除しました"); }} />}
+      </div>
+      <footer className="footer"><a className="footer-brand" href="#top">✦ STORYBOOK</a><span>© 2025 YOUR DISNEY CHARACTER ARCHIVE</span><span>MADE WITH A LITTLE BIT OF MAGIC ♡</span></footer>
+    </main>
+    {editing && <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setEditing(null); }}><form className="edit-modal" onSubmit={submitForm}><div className="modal-head"><div><small>ADMIN CONSOLE</small><h2>{editing.id ? "情報を編集" : "新しい情報を登録"}</h2></div><button type="button" className="close-button" onClick={() => setEditing(null)}>×</button></div>{editing.type === "character" ? <div className="form-grid"><Field label="キャラクター名" value={form.name} onChange={value => setForm({ ...form, name: value })} required/><Field label="性格・特徴" value={form.personality ?? form.traits} onChange={value => setForm({ ...form, personality: value, traits: value })}/><label className="form-field full">キャラクター紹介<textarea value={form.description || ""} onChange={event => setForm({ ...form, description: event.target.value })}/></label><p className="form-note">作品・声優・登場シーンは、対応するDBテーブルとAPIを追加した後に登録できます。</p></div> : <div className="form-grid"><Field label="商品名" value={form.name} onChange={value => setForm({ ...form, name: value })} required/><label className="form-field">関連キャラクター<select value={form.character} onChange={event => setForm({ ...form, character: event.target.value })}>{characters.map(item => <option key={item.id}>{item.name}</option>)}</select></label><Field label="カテゴリー" value={form.category} onChange={value => setForm({ ...form, category: value })}/><Field label="価格" value={form.price} onChange={value => setForm({ ...form, price: value })}/><Field label="販売店舗" value={form.store} onChange={value => setForm({ ...form, store: value })}/><label className="form-field">販売状況<select value={form.status} onChange={event => setForm({ ...form, status: event.target.value })}>{["販売中", "残りわずか", "販売終了"].map(item => <option key={item}>{item}</option>)}</select></label></div>}<div className="modal-actions"><button type="button" className="cancel-button" onClick={() => setEditing(null)}>キャンセル</button><button className="primary-button">保存する <span>→</span></button></div></form></div>}
+    {toast && <div className="toast">✦ {toast}</div>}
+  </div>;
 }
+
+function Field({ label, value, onChange, required }) { return <label className="form-field">{label}<input value={value || ""} onChange={event => onChange(event.target.value)} required={required}/></label>; }
+function PageTitle({ eyebrow, title, subtitle }) { return <div className="page-title"><div className="eyebrow muted">{eyebrow}</div><h1>{title}</h1><p>{subtitle}</p></div>; }
+function CharacterGrid({ items, favorites, onSelect, onFavorite }) { return items.length ? <div className="character-grid">{items.map(item => <article className="character-card" key={item.id}><button className="card-art-button" onClick={() => onSelect(item.id)} aria-label={`${item.name}の詳細`}><div className={`character-art ${item.color}`}><span className="art-index">CHARACTER · {String(item.id).padStart(2, "0")}</span><span className="art-spark">✧</span><span className="character-emoji">{item.emoji}</span><span className="art-film">{item.film}</span></div></button><button className={`favorite-button ${favorites.includes(item.id) ? "is-favorite" : ""}`} aria-label={`${item.name}をお気に入り`} onClick={() => onFavorite(item.id)}>{favorites.includes(item.id) ? "♥" : "♡"}</button><button className="character-info" onClick={() => onSelect(item.id)}><span className="character-category">{item.kind} <i>·</i> {item.film}</span><b>{item.name}</b><span className="character-voice">VO. {item.voice}</span><span className="card-link">詳細を見る <i>↗</i></span></button></article>)}</div> : <div className="empty-panel">該当するキャラクターが見つかりません。検索条件を変えてみてください。</div>; }
+function CharacterDetail({ item, favorites, onFavorite, goods, userGoods, onGoodsStatus, collections, onCollection, onBack, memo, onMemo, tags, tagText, setTagText, addTag, reviews, reviewText, setReviewText, reviewRating, setReviewRating, addReview, admin, onEdit }) { return <div className="detail-page"><button className="back-link" onClick={onBack}>← キャラクター図鑑に戻る</button><div className="detail-hero"><div className={`detail-art ${item.color}`}><span>{item.film}</span><b>{item.emoji}</b><small>CHARACTER ARCHIVE · {String(item.id).padStart(2, "0")}</small></div><div className="detail-copy"><div className="eyebrow muted">CHARACTER PROFILE</div><h1>{item.name}</h1><p className="detail-film">{item.film} <i>·</i> {item.kind}</p><p className="detail-description">{item.description || `${item.name}の物語と魅力を紹介します。`}</p><div className="detail-facts"><div><small>声優</small><b>{item.voice || "未登録"}</b></div><div><small>性格・特徴</small><b>{item.traits || "未登録"}</b></div><div><small>印象的な登場シーン</small><b>{item.scene || "未登録"}</b></div></div><div className="detail-actions"><button className={`primary-button ${favorites.includes(item.id) ? "saved" : ""}`} onClick={() => onFavorite(item.id)}>{favorites.includes(item.id) ? "♥ お気に入り登録済み" : "♡ お気に入りに登録"}</button><button className="outline-button" onClick={() => onCollection(item.id)}>＋ マイ図鑑に追加</button>{admin && <button className="outline-button" onClick={onEdit}>✎ 編集</button>}</div></div></div><section className="detail-section"><div className="section-heading"><div><div className="eyebrow muted">WATCH AGAIN</div><h2>出演作品 <span>FEATURED IN</span></h2></div></div><div className="work-card"><span className="work-icon">🎬</span><div><b>{item.film}</b><small>キャラクターが登場する作品</small></div><span className="work-year">DISNEY FILM</span></div></section><section className="detail-section"><div className="section-heading"><div><div className="eyebrow muted">LITTLE TREASURES</div><h2>関連グッズ <span>CHARACTER GOODS</span></h2></div><span className="result-count">{goods.length} アイテム</span></div><div className="goods-grid">{goods.map(good => <GoodsCard key={good.id} item={good} status={userGoods[good.id]} onStatus={onGoodsStatus}/>)}{!goods.length && <div className="empty-panel">このキャラクターのグッズはまだ登録されていません。</div>}</div></section><section className="detail-section personal-section"><div className="section-heading"><div><div className="eyebrow muted">YOUR OWN NOTES</div><h2>マイメモ・タグ <span>PERSONAL ARCHIVE</span></h2></div></div><label className="memo-label">このキャラクターへのメモ<textarea value={memo} onChange={event => onMemo(event.target.value)} placeholder="好きなところや思い出を書き留めておこう…"/></label><div className="tag-area"><b>あなたのタグ</b><div className="tag-list">{tags.map(tag => <span key={tag}>#{tag}</span>)}<form onSubmit={addTag}><input value={tagText} onChange={event => setTagText(event.target.value)} placeholder="タグを追加"/><button>＋</button></form></div></div></section><section className="detail-section"><div className="section-heading"><div><div className="eyebrow muted">SHARE A THOUGHT</div><h2>レビュー <span>COMMUNITY VOICES</span></h2></div></div><form className="review-form" onSubmit={addReview}><label>評価 <select value={reviewRating} onChange={event => setReviewRating(Number(event.target.value))}>{[5, 4, 3, 2, 1].map(value => <option key={value} value={value}>{"★".repeat(value)} ({value})</option>)}</select></label><textarea value={reviewText} onChange={event => setReviewText(event.target.value)} placeholder={`${item.name}についての感想を書いてみましょう…`}/><button className="primary-button">レビューを投稿 <span>→</span></button></form>{reviews.map(review => <div className="review-item" key={review.id}><div className="review-item-top"><div className="avatar">あ</div><div><b>{review.author}</b><small>{review.date}</small></div><span className="stars">{"★".repeat(review.rating)}</span></div><p>{review.text}</p></div>)}</section></div>; }
+function GoodsCard({ item, status, onStatus }) { return <article className="goods-card"><div className="goods-art"><span>{item.emoji}</span><small>{item.category}</small><b className={`status-pill ${item.status === "販売終了" ? "ended" : ""}`}>{item.status}</b></div><div className="goods-card-body"><small>{item.character} · {item.store}</small><b>{item.name}</b><div className="goods-card-bottom"><strong>{item.price}</strong><span>{status === "owned" ? "✓ 所持" : status === "want" ? "♡ 欲しい" : ""}</span></div><div className="goods-actions"><button className={status === "want" ? "selected" : ""} onClick={() => onStatus(item.id, "want")}>♡ 欲しい</button><button className={status === "owned" ? "selected" : ""} onClick={() => onStatus(item.id, "owned")}>✓ 所持</button></div></div></article>; }
+function GoodsPage({ goods, characters, userGoods, query, setQuery, filter, setFilter, onStatus, admin, onAdd, onEdit, onDelete, favorites }) { const categories = ["すべて", ...new Set(goods.map(item => item.category))]; const visible = goods.filter(item => `${item.name} ${item.character} ${item.category} ${item.store}`.toLowerCase().includes(query.toLowerCase()) && (filter === "すべて" || item.category === filter) && (favorites.length === 0 || true)); return <><PageTitle eyebrow="FIND YOUR LITTLE TREASURES" title="グッズを探す" subtitle="お気に入りキャラクターの世界を、おうちにも。"/><div className="goods-toolbar"><label className="search-box"><span>⌕</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="グッズ名・キャラクター名で検索"/></label><select value={filter} onChange={event => setFilter(event.target.value)} aria-label="グッズカテゴリー">{categories.map(item => <option key={item}>{item}</option>)}</select>{admin && <button className="primary-button" onClick={onAdd}>＋ グッズを登録</button>}</div><div className="goods-grid">{visible.map(item => <div className="goods-admin-wrap" key={item.id}><GoodsCard item={item} status={userGoods[item.id]} onStatus={onStatus}/>{admin && <div className="admin-card-actions"><button onClick={() => onEdit(item)}>編集</button><button onClick={() => onDelete(item.id)}>削除</button></div>}</div>)}</div>{!visible.length && <div className="empty-panel">グッズが見つかりません。</div>}<div className="store-note">販売状況・価格・店舗はサンプルデータです。<span>価格順で比較したいグッズをチェックできます。</span></div></>; }
+function AdminPage({ characters, goods, onAddCharacter, onAddGoods, onEditCharacter, onEditGoods, onDeleteCharacter, onDeleteGoods, reviews, onDeleteReview }) { const [tab, setTab] = useState("characters"); return <><PageTitle eyebrow="CONTENT MANAGEMENT" title="管理コンソール" subtitle="図鑑の情報を登録・編集して、物語のアーカイブを育てよう。"/><div className="admin-stats"><div><span>キャラクター</span><b>{characters.length}</b><small>CHARACTERS</small></div><div><span>作品</span><b>{new Set(characters.map(item => item.film)).size}</b><small>FILMS</small></div><div><span>グッズ</span><b>{goods.length}</b><small>GOODS</small></div><div><span>レビュー</span><b>{reviews.length}</b><small>REVIEWS</small></div></div><div className="admin-tabs"><button className={tab === "characters" ? "active" : ""} onClick={() => setTab("characters")}>キャラクター管理</button><button className={tab === "goods" ? "active" : ""} onClick={() => setTab("goods")}>グッズ管理</button><button className={tab === "reviews" ? "active" : ""} onClick={() => setTab("reviews")}>投稿管理</button></div>{tab === "characters" && <div className="admin-table-wrap"><div className="admin-table-title"><div><b>キャラクター一覧</b><small>キャラクター情報を管理します</small></div><button className="primary-button" onClick={onAddCharacter}>＋ 登録</button></div><table><thead><tr><th>キャラクター</th><th>作品</th><th>声優</th><th>分類</th><th>操作</th></tr></thead><tbody>{characters.map(item => <tr key={item.id}><td><span className={`table-emoji ${item.color}`}>{item.emoji}</span><b>{item.name}</b></td><td>{item.film}</td><td>{item.voice}</td><td>{item.kind}</td><td><button onClick={() => onEditCharacter(item)}>編集</button><button className="danger" onClick={() => onDeleteCharacter(item.id)}>削除</button></td></tr>)}</tbody></table></div>}{tab === "goods" && <div className="admin-table-wrap"><div className="admin-table-title"><div><b>グッズ一覧</b><small>商品と販売情報を管理します</small></div><button className="primary-button" onClick={onAddGoods}>＋ 登録</button></div><table><thead><tr><th>商品名</th><th>キャラクター</th><th>カテゴリー</th><th>価格</th><th>操作</th></tr></thead><tbody>{goods.map(item => <tr key={item.id}><td><span className="table-emoji gold">{item.emoji}</span><b>{item.name}</b></td><td>{item.character}</td><td>{item.category}</td><td>{item.price}</td><td><button onClick={() => onEditGoods(item)}>編集</button><button className="danger" onClick={() => onDeleteGoods(item.id)}>削除</button></td></tr>)}</tbody></table></div>}{tab === "reviews" && <div className="admin-table-wrap"><div className="admin-table-title"><div><b>レビュー・投稿</b><small>ユーザーの投稿を確認・管理します</small></div></div>{reviews.length ? <table><thead><tr><th>投稿者</th><th>対象</th><th>内容</th><th>操作</th></tr></thead><tbody>{reviews.map(item => <tr key={item.id}><td>{item.author}</td><td>{characters.find(character => character.id === item.target)?.name || "作品"}</td><td>{item.text}</td><td><button className="danger" onClick={() => onDeleteReview(item.id)}>削除</button></td></tr>)}</tbody></table> : <div className="empty-panel">まだ投稿はありません。</div>}</div>}</>; }
+
+export default App;
