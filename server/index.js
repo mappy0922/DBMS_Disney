@@ -41,6 +41,24 @@ await pool.query("ALTER TABLE auth_accounts ALTER COLUMN email DROP NOT NULL");
 await pool.query("UPDATE auth_accounts SET username = split_part(email, '@', 1) WHERE username IS NULL AND email IS NOT NULL");
 await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS auth_accounts_username_lower_idx ON auth_accounts (LOWER(username))");
 await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS auth_accounts_email_lower_idx ON auth_accounts (LOWER(email)) WHERE email IS NOT NULL");
+
+const starterCharacters = [
+  ["エルサ", "氷の魔法を持つアレンデール王国の女王。", "責任感が強い・魔法"],
+  ["アナ", "姉エルサを大切に思う、明るく行動的な王女。", "勇敢・前向き"],
+  ["ラプンツェル", "長い髪に不思議な力を秘めたプリンセス。", "好奇心旺盛・絵が好き"],
+  ["ミッキーマウス", "世界中で愛される、冒険好きなマウス。", "陽気・いたずら好き"],
+  ["シンバ", "仲間とともに成長し、王国を取り戻すライオン。", "勇敢・仲間思い"],
+  ["アリエル", "人間の世界に憧れる、海の王女。", "好奇心旺盛・歌好き"],
+];
+for (const [name, description, personality] of starterCharacters) {
+  await pool.query(
+    `INSERT INTO characters (name, description, personality)
+     SELECT $1::varchar(150), $2::text, $3::text
+     WHERE NOT EXISTS (SELECT 1 FROM characters WHERE name = $1::varchar(150))`,
+    [name, description, personality]
+  );
+}
+
 await pool.query(`CREATE TABLE IF NOT EXISTS account_recovery_tokens (
   token_hash TEXT PRIMARY KEY,
   account_id BIGINT NOT NULL REFERENCES auth_accounts(account_id) ON DELETE CASCADE,
@@ -246,6 +264,72 @@ const requireLogin = (request, response, next) => {
     response.status(401).json({ error: "ログインの有効期限が切れました。もう一度ログインしてください。" });
   }
 };
+
+await pool.query(`CREATE TABLE IF NOT EXISTS account_favorites (
+  account_id BIGINT NOT NULL REFERENCES auth_accounts(account_id) ON DELETE CASCADE,
+  character_id BIGINT NOT NULL REFERENCES characters(character_id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (account_id, character_id)
+)`);
+
+app.get("/api/me/favorites", requireLogin, async (request, response) => {
+  try {
+    const { rows } = await pool.query(
+      "SELECT character_id FROM account_favorites WHERE account_id = $1 ORDER BY created_at",
+      [request.accountId]
+    );
+    response.json(rows.map(row => row.character_id));
+  } catch (error) {
+    console.error("Could not load favorites:", error.message);
+    response.status(500).json({ error: "お気に入りを読み込めませんでした。" });
+  }
+});
+
+app.post("/api/me/favorites", requireLogin, async (request, response) => {
+  const characterId = Number(request.body.characterId);
+  if (!Number.isSafeInteger(characterId) || characterId < 1) return response.status(400).json({ error: "キャラクターIDが正しくありません。" });
+  try {
+    await pool.query(
+      "INSERT INTO account_favorites (account_id, character_id) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+      [request.accountId, characterId]
+    );
+    response.status(204).end();
+  } catch (error) {
+    if (error.code === "23503") return response.status(404).json({ error: "キャラクターが見つかりません。" });
+    console.error("Could not add favorite:", error.message);
+    response.status(500).json({ error: "お気に入りに登録できませんでした。" });
+  }
+});
+
+app.delete("/api/me/favorites/:characterId", requireLogin, async (request, response) => {
+  const characterId = Number(request.params.characterId);
+  if (!Number.isSafeInteger(characterId) || characterId < 1) return response.status(400).json({ error: "キャラクターIDが正しくありません。" });
+  try {
+    await pool.query("DELETE FROM account_favorites WHERE account_id = $1 AND character_id = $2", [request.accountId, characterId]);
+    response.status(204).end();
+  } catch (error) {
+    console.error("Could not remove favorite:", error.message);
+    response.status(500).json({ error: "お気に入りを解除できませんでした。" });
+  }
+});
+
+app.delete("/api/auth/me", requireLogin, async (request, response) => {
+  const { password } = request.body || {};
+  if (typeof password !== "string" || !password) {
+    return response.status(400).json({ error: "本人確認のため、現在のパスワードを入力してください。" });
+  }
+  try {
+    const { rows } = await pool.query("SELECT password_hash FROM auth_accounts WHERE account_id = $1", [request.accountId]);
+    if (!rows[0] || !(await bcrypt.compare(password, rows[0].password_hash))) {
+      return response.status(401).json({ error: "パスワードが正しくありません。" });
+    }
+    await pool.query("DELETE FROM auth_accounts WHERE account_id = $1", [request.accountId]);
+    response.status(204).end();
+  } catch (error) {
+    console.error("Could not delete account:", error.message);
+    response.status(500).json({ error: "アカウントを削除できませんでした。" });
+  }
+});
 
 app.put("/api/auth/me", requireLogin, async (request, response) => {
   const { username, email, currentPassword, password, passwordConfirmation, avatarData } = request.body;

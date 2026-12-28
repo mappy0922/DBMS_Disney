@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import "./styles.css";
 
 const initialCharacters = [
@@ -17,7 +17,6 @@ const initialGoods = [
   { id: 5, name: "シンバ ぬいぐるみ", character: "シンバ", category: "ぬいぐるみ", price: "¥2,900", store: "パークショップ", status: "販売終了", emoji: "🧸" },
   { id: 6, name: "アリエル マグカップ", character: "アリエル", category: "食器", price: "¥1,900", store: "オンラインショップ", status: "販売中", emoji: "☕" },
 ];
-const starterCollections = [{ id: 1, name: "だいすきなプリンセス", ids: [1, 2, 3], emoji: "👑" }, { id: 2, name: "いつか会いたい", ids: [4, 5, 6], emoji: "✨" }];
 const read = (key, fallback) => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } };
 
 function App() {
@@ -26,6 +25,7 @@ function App() {
   const [authForm, setAuthForm] = useState({ username: "", email: "", password: "", avatarData: null });
   const [avatarPreview, setAvatarPreview] = useState("");
   const [authError, setAuthError] = useState("");
+  const [authSubmitting, setAuthSubmitting] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [settingsForm, setSettingsForm] = useState({ username: "", password: "", avatarData: undefined });
   const [settingsError, setSettingsError] = useState("");
@@ -51,10 +51,10 @@ function App() {
   const [charactersLoading, setCharactersLoading] = useState(true);
   const [charactersError, setCharactersError] = useState("");
   const [goods, setGoods] = useState(() => read("storybook.goods", initialGoods));
-  const [favorites, setFavorites] = useState(() => read("storybook.favorites", [1, 3]));
-  const [collections, setCollections] = useState(() => read("storybook.collections", starterCollections));
-  const [userGoods, setUserGoods] = useState(() => read("storybook.userGoods", {}));
-  const [reviews, setReviews] = useState(() => read("storybook.reviews", []));
+  const [favorites, setFavorites] = useState([]);
+  const [collections, setCollections] = useState([]);
+  const [userGoods, setUserGoods] = useState({});
+  const [reviews, setReviews] = useState([]);
   const [active, setActive] = useState("characters");
   const [selected, setSelected] = useState(null);
   const [query, setQuery] = useState("");
@@ -63,19 +63,22 @@ function App() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({});
   const [toast, setToast] = useState("");
-  const [memo, setMemo] = useState(() => read("storybook.memo", {}));
+  const [memo, setMemo] = useState({});
   const [reviewText, setReviewText] = useState("");
   const [reviewRating, setReviewRating] = useState(5);
   const [tagText, setTagText] = useState("");
-  const [userTags, setUserTags] = useState(() => read("storybook.tags", {}));
+  const [userTags, setUserTags] = useState({});
   const [quizScore, setQuizScore] = useState(null);
   const [quizAnswer, setQuizAnswer] = useState("");
   const [quizQuestion, setQuizQuestion] = useState(0);
-  const [sceneVotes, setSceneVotes] = useState(() => read("storybook.sceneVotes", {}));
+  const [sceneVotes, setSceneVotes] = useState({});
 
-  const persist = (key, setter) => value => { setter(value); localStorage.setItem(`storybook.${key}`, JSON.stringify(value)); };
+  const accountDataKey = key => `storybook.account.${auth?.user?.id}.${key}`;
+  const persist = (key, setter) => value => {
+    setter(value);
+    if (auth?.user?.id) localStorage.setItem(accountDataKey(key), JSON.stringify(value));
+  };
   const saveGoods = persist("goods", setGoods);
-  const saveFavorites = persist("favorites", setFavorites);
   const saveCollections = persist("collections", setCollections);
   const saveUserGoods = persist("userGoods", setUserGoods);
   const saveReviews = persist("reviews", setReviews);
@@ -119,12 +122,36 @@ function App() {
       setCharactersLoading(false);
     }
   };
+  const loadFavorites = async () => {
+    if (!auth?.token) return;
+    try {
+      setFavorites(await requestJson("/api/me/favorites"));
+    } catch (error) {
+      setCharactersError(error.message || "お気に入りを読み込めませんでした。");
+    }
+  };
   useEffect(() => {
     const timer = window.setTimeout(() => { void loadCharacters(); }, 0);
     return () => window.clearTimeout(timer);
     // Fetch the initial DB state once; later reloads happen after login or a CRUD action.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (!auth?.user?.id) return;
+    const timer = window.setTimeout(() => {
+      setFavorites([]);
+      setCollections(read(accountDataKey("collections"), []));
+      setUserGoods(read(accountDataKey("userGoods"), {}));
+      setReviews(read(accountDataKey("reviews"), []));
+      setMemo(read(accountDataKey("memo"), {}));
+      setUserTags(read(accountDataKey("tags"), {}));
+      setSceneVotes(read(accountDataKey("sceneVotes"), {}));
+      void loadFavorites();
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // Load the local account-specific data and DB favorites after the account changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auth?.user?.id]);
   const notify = message => { setToast(message); window.setTimeout(() => setToast(""), 2200); };
   const types = ["すべて", ...new Set(characters.map(item => item.kind))];
   const filteredCharacters = useMemo(() => characters.filter(item => `${item.name} ${item.film} ${item.voice} ${item.kind} ${item.traits} ${item.scene}`.toLowerCase().includes(query.toLowerCase()) && (filter === "すべて" || item.kind === filter)), [characters, query, filter]);
@@ -134,7 +161,18 @@ function App() {
     if (!collections.length) { const created = [{ id: Date.now(), name: "お気に入りコレクション", ids: [id], emoji: "✨" }]; saveCollections(created); notify("コレクションを作りました"); return; }
     const target = collections[0]; saveCollections(collections.map(item => item.id === target.id ? { ...item, ids: item.ids.includes(id) ? item.ids : [...item.ids, id] } : item)); notify(`「${target.name}」に追加しました`);
   };
-  const toggleFavorite = id => { saveFavorites(favorites.includes(id) ? favorites.filter(value => value !== id) : [...favorites, id]); notify(favorites.includes(id) ? "お気に入りから外しました" : "お気に入りに登録しました"); };
+  const toggleFavorite = async id => {
+    try {
+      await requestJson(favorites.includes(id) ? `/api/me/favorites/${id}` : "/api/me/favorites", {
+        method: favorites.includes(id) ? "DELETE" : "POST",
+        ...(favorites.includes(id) ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ characterId: id }) }),
+      });
+      await loadFavorites();
+      notify(favorites.includes(id) ? "お気に入りから外しました" : "お気に入りに登録しました");
+    } catch (error) {
+      setCharactersError(error.message || "お気に入りを更新できませんでした。");
+    }
+  };
   const setGoodsStatus = (id, status) => { const next = { ...userGoods, [id]: userGoods[id] === status ? null : status }; saveUserGoods(next); notify(status === "want" ? "欲しいものリストを更新しました" : "コレクションを更新しました"); };
   const openForm = (type, item = null) => { setEditing({ type, id: item?.id }); setForm(item ? { ...item } : type === "character" ? { name: "", film: "", voice: "", kind: "人間", traits: "", scene: "", description: "", emoji: "✨", color: "ice" } : { name: "", character: characters[0]?.name || "", category: "雑貨", price: "¥0", store: "Disney Store", status: "販売中", emoji: "🎁" }); };
   const submitForm = async event => {
@@ -163,7 +201,6 @@ function App() {
       try {
         await requestJson(`/api/characters/${id}`, { method: "DELETE" });
         await loadCharacters();
-        saveFavorites(favorites.filter(value => value !== id));
         if (selected === id) setSelected(null);
         notify("キャラクターをDBから削除しました");
       } catch (error) {
@@ -238,18 +275,55 @@ function App() {
     if (window.confirm("ログアウトしますか？")) {
       localStorage.removeItem("storybook.auth");
       setAuth(null);
+      setAuthMode("login");
+      setAuthForm({ username: "", email: "", password: "", avatarData: null });
+      setAvatarPreview("");
+      setAuthError("");
       setActive("characters");
       setSelected(null);
     }
   };
+  const deleteAccount = async () => {
+    setAccountMenuOpen(false);
+    if (!window.confirm("アカウントを削除しますか？\n削除するとログインできなくなり、この操作は取り消せません。")) return;
+    const password = window.prompt("本人確認のため、現在のパスワードを入力してください。");
+    if (password === null) return;
+    try {
+      await requestJson("/api/auth/me", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("storybook.")) localStorage.removeItem(key);
+      }
+      setAuth(null);
+      setAuthMode("login");
+      setAuthForm({ username: "", email: "", password: "", avatarData: null });
+      setAvatarPreview("");
+      setAuthError("");
+      setActive("characters");
+      setSelected(null);
+    } catch (error) {
+      window.alert(error.message || "アカウントを削除できませんでした。");
+    }
+  };
   const submitAuth = async event => {
     event.preventDefault();
+    if (authSubmitting) return;
     setAuthError("");
+    setAuthSubmitting(true);
     try {
+      const fields = new FormData(event.currentTarget);
+      const submittedValues = {
+        username: String(fields.get("username") || "").trim(),
+        password: String(fields.get("password") || ""),
+        ...(authMode === "register" ? { email: String(fields.get("email") || "").trim(), avatarData: authForm.avatarData } : {}),
+      };
       const response = await fetch(`/api/auth/${authMode === "register" ? "register" : "login"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(authForm),
+        body: JSON.stringify(submittedValues),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "認証に失敗しました。");
@@ -268,11 +342,13 @@ function App() {
       }
     } catch (error) {
       setAuthError(error.message || "サーバーに接続できませんでした。");
+    } finally {
+      setAuthSubmitting(false);
     }
   };
 
   if (recoveryFlow) return <main className="auth-screen"><section className="auth-panel"><div className="auth-form-wrap"><h1 className="auth-title">ディズニーキャラクター図鑑</h1><h2 className="recovery-title">{recoveryFlow === "username" ? "ユーザー名をお忘れですか？" : "パスワードをお忘れですか？"}</h2><form className="auth-form" onSubmit={requestRecovery}>{recoveryFlow === "username" ? <><label>登録メールアドレス<input type="email" autoComplete="email" value={recoveryEmail} onChange={event => setRecoveryEmail(event.target.value)} required/></label><label>パスワード<input type="password" autoComplete="current-password" value={recoveryCurrentPassword} onChange={event => setRecoveryCurrentPassword(event.target.value)} required/></label>{recoveredUsername && <p className="recovered-username">ユーザー名：{recoveredUsername}</p>}</> : <><label>ユーザー名<input value={recoveryIdentifier} onChange={event => setRecoveryIdentifier(event.target.value)} required/></label><label>登録メールアドレス<input type="email" value={recoveryEmail} onChange={event => setRecoveryEmail(event.target.value)} required/></label><label>新しいパスワード<input type="password" minLength={8} value={recoveryPassword} onChange={event => setRecoveryPassword(event.target.value)} required/></label><label>新しいパスワード（確認用）<input type="password" minLength={8} value={recoveryPasswordConfirmation} onChange={event => setRecoveryPasswordConfirmation(event.target.value)} required/></label></>}{recoveryError && <div className="auth-error" role="alert">{recoveryError}</div>}{recoveryMessage && <div className="settings-success" role="status">{recoveryMessage}</div>}<button className="auth-submit">{recoveryFlow === "username" ? recoveredUsername ? "ユーザー名を確認しました" : "ユーザー名を確認" : "パスワードを再設定"}</button><button type="button" className="recovery-back" onClick={() => { setRecoveryFlow(""); setRecoveryMessage(""); setRecoveryError(""); setRecoveredUsername(""); }}>ログイン画面に戻る</button></form></div></section></main>;
-  if (!auth) return <main className="auth-screen"><section className="auth-panel"><div className="auth-form-wrap"><h1 className="auth-title">ディズニーキャラクター図鑑</h1><div className="auth-tabs"><button className={authMode === "login" ? "active" : ""} onClick={() => { setAuthMode("login"); setAuthError(""); }}>ログイン</button><button className={authMode === "register" ? "active" : ""} onClick={() => { setAuthMode("register"); setAuthError(""); }}>新規登録</button></div><form className="auth-form" onSubmit={submitAuth}><label>ユーザー名<input autoComplete="username" minLength={3} maxLength={50} value={authForm.username} onChange={event => setAuthForm({ ...authForm, username: event.target.value })} placeholder="ユーザー名" required/></label>{authMode === "register" && <label>メールアドレス<input type="email" autoComplete="email" value={authForm.email} onChange={event => setAuthForm({ ...authForm, email: event.target.value })} placeholder="メールアドレス" required/></label>}<label>パスワード<input type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} minLength={authMode === "register" ? 8 : undefined} value={authForm.password} onChange={event => setAuthForm({ ...authForm, password: event.target.value })} placeholder="パスワード" required/></label>{authMode === "register" && <div className="password-rules" aria-live="polite">{passwordRules.map(rule => <div className={rule.valid ? "rule-valid" : ""} key={rule.label}><span>{rule.valid ? "✓" : "○"}</span>{rule.label}</div>)}</div>}{authMode === "register" && <div className="avatar-picker"><div className="avatar-preview">{avatarPreview ? <img src={avatarPreview} alt="選択したアカウント写真"/> : "＋"}</div><label className="avatar-select">アカウント写真を選択<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={event => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setAuthError("写真は2MB以内の画像を選択してください。"); return; } const reader = new FileReader(); reader.onload = () => { const image = String(reader.result); setAvatarPreview(image); setAuthForm(current => ({ ...current, avatarData: image })); setAuthError(""); }; reader.readAsDataURL(file); }}/></label></div>}{authError && <div className="auth-error" role="alert">{authError}</div>}<button className="auth-submit" disabled={authMode === "register" && !passwordIsValid}>{authMode === "login" ? "ログイン" : "新規登録"}</button>{authMode === "login" && <div className="recovery-links"><button type="button" onClick={() => { setRecoveryFlow("username"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>ユーザー名をお忘れですか？</button><button type="button" onClick={() => { setRecoveryFlow("password"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>パスワードをお忘れですか？</button></div>}</form></div></section></main>;
+  if (!auth) return <main className="auth-screen"><section className="auth-panel"><div className="auth-form-wrap"><h1 className="auth-title">ディズニーキャラクター図鑑</h1><div className="auth-tabs"><button className={authMode === "login" ? "active" : ""} onClick={() => { setAuthMode("login"); setAuthError(""); }}>ログイン</button><button className={authMode === "register" ? "active" : ""} onClick={() => { setAuthMode("register"); setAuthError(""); }}>新規登録</button></div><form className="auth-form" autoComplete={authMode === "login" ? "off" : "on"} onSubmit={submitAuth}><label>ユーザー名<input name="username" autoComplete={authMode === "login" ? "off" : "username"} minLength={3} maxLength={50} value={authForm.username} onChange={event => setAuthForm({ ...authForm, username: event.target.value })} placeholder="ユーザー名" required/></label>{authMode === "register" && <label>メールアドレス<input type="email" name="email" autoComplete="email" value={authForm.email} onChange={event => setAuthForm({ ...authForm, email: event.target.value })} placeholder="メールアドレス" required/></label>}<label>パスワード<input type="password" name="password" autoComplete={authMode === "login" ? "off" : "new-password"} data-lpignore={authMode === "login" ? "true" : undefined} minLength={authMode === "register" ? 8 : undefined} value={authForm.password} onChange={event => setAuthForm({ ...authForm, password: event.target.value })} placeholder="パスワード" required/></label>{authMode === "register" && <div className="password-rules" aria-live="polite">{passwordRules.map(rule => <div className={rule.valid ? "rule-valid" : ""} key={rule.label}><span>{rule.valid ? "✓" : "○"}</span>{rule.label}</div>)}</div>}{authMode === "register" && <div className="avatar-picker"><div className="avatar-preview">{avatarPreview ? <img src={avatarPreview} alt="選択したアカウント写真"/> : "＋"}</div><label className="avatar-select">アカウント写真を選択<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={event => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setAuthError("写真は2MB以内の画像を選択してください。"); return; } const reader = new FileReader(); reader.onload = () => { const image = String(reader.result); setAvatarPreview(image); setAuthForm(current => ({ ...current, avatarData: image })); setAuthError(""); }; reader.readAsDataURL(file); }}/></label></div>}{authError && <div className="auth-error" role="alert">{authError}</div>}<button className="auth-submit" disabled={authSubmitting || (authMode === "register" && !passwordIsValid)}>{authMode === "login" ? "ログイン" : "新規登録"}</button>{authMode === "login" && <div className="recovery-links"><button type="button" onClick={() => { setRecoveryFlow("username"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>ユーザー名をお忘れですか？</button><button type="button" onClick={() => { setRecoveryFlow("password"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>パスワードをお忘れですか？</button></div>}</form></div></section></main>;
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -283,7 +359,7 @@ function App() {
       </nav>
     </aside>
     <main className="main-content">
-      <header className="topbar"><div className="breadcrumbs"><span>ディズニーキャラクター図鑑</span><i>/</i><b>{selected ? current?.name : ({ characters: "図鑑", favorites: "お気に入り", goods: "グッズ", collection: "マイコレクション", reviews: "レビュー", quiz: "クイズ", scenes: "シーン投票", admin: "管理コンソール", settings: "アカウント設定" }[active] || "図鑑")}</b></div><div className="top-actions account-actions"><span className="today">{auth.user?.name}</span><button className="top-avatar account-avatar-button" aria-label="アカウントメニュー" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen(!accountMenuOpen)}>{auth.user?.avatar ? <img src={auth.user.avatar} alt=""/> : auth.user?.name?.slice(0, 1)}</button>{accountMenuOpen && <div className="account-menu"><button onClick={openAccountSettings}>⚙ 設定</button><button onClick={logout}>↪ ログアウト</button></div>}</div></header>
+      <header className="topbar"><div className="breadcrumbs"><span>ディズニーキャラクター図鑑</span><i>/</i><b>{selected ? current?.name : ({ characters: "図鑑", favorites: "お気に入り", goods: "グッズ", collection: "マイコレクション", reviews: "レビュー", quiz: "クイズ", scenes: "シーン投票", admin: "管理コンソール", settings: "アカウント設定" }[active] || "図鑑")}</b></div><div className="top-actions account-actions"><span className="today">{auth.user?.name}</span><button className="top-avatar account-avatar-button" aria-label="アカウントメニュー" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen(!accountMenuOpen)}>{auth.user?.avatar ? <img src={auth.user.avatar} alt=""/> : auth.user?.name?.slice(0, 1)}</button>{accountMenuOpen && <div className="account-menu"><button onClick={openAccountSettings}>⚙ 設定</button><button onClick={logout}>↪ ログアウト</button><button className="account-delete" onClick={deleteAccount}>アカウントを削除</button></div>}</div></header>
       <div className="page-wrap">
         {charactersError && active !== "characters" && <div className="empty-panel" role="alert">{charactersError}<button className="text-link" onClick={loadCharacters}> 再読み込み</button></div>}
         {active === "settings" && <><PageTitle eyebrow="ACCOUNT" title="アカウント設定" subtitle="ユーザー情報を変更できます。"/><form className="settings-form" onSubmit={saveAccountSettings}><label>ユーザー名<input value={settingsForm.username} minLength={3} maxLength={50} onChange={event => setSettingsForm({ ...settingsForm, username: event.target.value })} required/></label><label>メールアドレス<input type="email" value={settingsForm.email} onChange={event => setSettingsForm({ ...settingsForm, email: event.target.value })} required/></label><label>現在のパスワード<input type="password" autoComplete="current-password" value={settingsForm.currentPassword} onChange={event => setSettingsForm({ ...settingsForm, currentPassword: event.target.value })} placeholder="パスワードを変更する場合に入力"/></label><label>新しいパスワード<input type="password" autoComplete="new-password" value={settingsForm.password} onChange={event => setSettingsForm({ ...settingsForm, password: event.target.value })} placeholder="パスワードを変更する場合に入力"/></label><label>新しいパスワード（確認用）<input type="password" autoComplete="new-password" value={settingsForm.passwordConfirmation} onChange={event => setSettingsForm({ ...settingsForm, passwordConfirmation: event.target.value })} placeholder="新しいパスワードをもう一度入力"/></label><div className="settings-avatar"><span>アカウント写真</span><div className="avatar-preview">{settingsForm.avatarData ? <img src={settingsForm.avatarData} alt="現在のアカウント写真"/> : "＋"}</div><label className="avatar-select">写真を選択<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={event => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setSettingsError("写真は2MB以内の画像を選択してください。"); return; } const reader = new FileReader(); reader.onload = () => { setSettingsForm(current => ({ ...current, avatarData: String(reader.result) })); setSettingsError(""); }; reader.readAsDataURL(file); }}/></label><button type="button" className="remove-avatar" onClick={() => setSettingsForm({ ...settingsForm, avatarData: null })}>写真を削除</button></div>{settingsError && <div className="auth-error" role="alert">{settingsError}</div>}{settingsSaved && <div className="settings-success" role="status">設定を保存しました。</div>}<div className="settings-actions"><button type="button" className="outline-button" onClick={() => setActive("characters")}>戻る</button><button className="primary-button">変更を保存</button></div></form><div className="recovery-links settings-recovery"><button onClick={() => { setRecoveryFlow("username"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>ユーザー名をお忘れですか？</button><button onClick={() => { setRecoveryFlow("password"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>パスワードをお忘れですか？</button></div></>}
