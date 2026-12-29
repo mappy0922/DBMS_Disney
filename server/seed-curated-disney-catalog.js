@@ -111,6 +111,14 @@ try {
     );
   }
 
+  await pool.query(
+    `DELETE FROM character_works cw
+     USING characters c, works w
+     WHERE cw.character_id = c.character_id AND cw.work_id = w.work_id
+       AND c.name_ja = 'バック（ホーム・オン・ザ・レンジ）'
+       AND w.title_ja = 'アーロと少年'`
+  );
+
   const duplicateGroups = await pool.query(`
     SELECT name_ja, ARRAY_AGG(character_id ORDER BY (name = name_ja) DESC, character_id) AS character_ids
     FROM characters

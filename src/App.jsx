@@ -5,6 +5,15 @@ import lucaImage from "../luca_fc_luca_t_4323c43a.jpeg";
 import machiavelliImage from "../machiavelli_fc_luca_t_2e954c30.jpeg";
 import albertoImage from "../alberto_fc_luca_t_9b7e0364.jpeg";
 import giuliaImage from "../giulia_fc_luca_t_46627157.jpeg";
+import arloImage from "../12450_12540_12525_12392_23569_24180_65372_12450_12540_1_92486c81.jpeg";
+import spotImage from "../12450_12540_12525_12392_23569_24180_65372_12473_12509_1_50e33160.jpeg";
+import nashImage from "../12450_12540_12525_12392_23569_24180_65372_12490_12483_1_86e0bb78.jpeg";
+import buckImage from "../12450_12540_12525_12392_23569_24180_65372_12496_12483_1_caae05c3.jpeg";
+import papaImage from "../12450_12540_12525_12392_23569_24180_65372_12497_12497_4824fb54.jpeg";
+import butchImage from "../12450_12540_12525_12392_23569_24180_65372_12502_12483_1_b1e09bfe.jpeg";
+import mamaImage from "../12450_12540_12525_12392_23569_24180_65372_12510_12510_7b43103a.jpeg";
+import ramseyImage from "../12450_12540_12525_12392_23569_24180_65372_12521_12512_1_4e69ea92.jpeg";
+import libbyImage from "../12450_12540_12525_12392_23569_24180_65372_12522_12499_1_cc8a051f.jpeg";
 
 const characterImages = {
   "マッシモ": massimoImage,
@@ -12,6 +21,15 @@ const characterImages = {
   "マキャベリ": machiavelliImage,
   "アルベルト": albertoImage,
   "ジュリア": giuliaImage,
+  "アーロ": arloImage,
+  "スポット": spotImage,
+  "ナッシュ": nashImage,
+  "バック": buckImage,
+  "パパ": papaImage,
+  "ブッチ": butchImage,
+  "ママ": mamaImage,
+  "ラムジー": ramseyImage,
+  "リビー": libbyImage,
 };
 
 const initialCharacters = [
