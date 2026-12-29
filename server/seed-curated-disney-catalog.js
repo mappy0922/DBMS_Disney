@@ -47,7 +47,7 @@ try {
          SELECT character_id
          FROM characters
          WHERE name_ja = $2 OR LOWER(name) = LOWER($1)
-         ORDER BY CASE WHEN name_ja = $2 THEN 0 ELSE 1 END, character_id
+         ORDER BY CASE WHEN LOWER(name) = LOWER($1) THEN 0 ELSE 1 END, character_id
          LIMIT 1
          ), inserted AS (
            INSERT INTO characters (name, name_ja)
@@ -82,15 +82,17 @@ try {
   }
 
   for (const credit of curatedCharacterVoices) {
-    const character = await pool.query(
-      `SELECT character_id FROM characters WHERE name_ja = $1
-       ORDER BY (name = name_ja) DESC, character_id LIMIT 1`,
-      [credit.character]
-    );
     const work = await pool.query(
       "SELECT work_id FROM works WHERE title_ja = $1 ORDER BY work_id LIMIT 1",
       [credit.work]
     );
+    const character = work.rows.length ? await pool.query(
+      `SELECT c.character_id FROM characters c
+       JOIN character_works cw ON cw.character_id = c.character_id
+       WHERE c.name_ja = $1 AND cw.work_id = $2
+       ORDER BY (LOWER(c.name) = LOWER($3)) DESC, c.character_id LIMIT 1`,
+      [credit.character, work.rows[0].work_id, credit.sourceCharacter || credit.character]
+    ) : { rows: [] };
     if (!character.rows.length || !work.rows.length) {
       throw new Error(`Character or work missing for voice credit: ${credit.character}`);
     }
@@ -111,19 +113,29 @@ try {
     );
   }
 
+  await pool.query(
+    `DELETE FROM character_works cw
+     USING characters c, works w
+     WHERE cw.character_id = c.character_id AND cw.work_id = w.work_id
+       AND c.name_ja = 'ジェームズ・P・サリバン（サリー）'
+       AND w.title_ja = 'カーズ'`
+  );
+
   await pool.query("DELETE FROM characters WHERE name_ja = 'ライリーのパパとママ'");
   await pool.query("DELETE FROM characters WHERE name_ja = 'コンピュータ'");
   await pool.query(
     `DELETE FROM character_works cw
      USING characters c, works w
      WHERE cw.character_id = c.character_id AND cw.work_id = w.work_id
-       AND c.name_ja = 'グイド' AND w.title_ja IN ('カーズ', 'カーズ／クロスロード')`
+       AND c.name_ja = 'グイド' AND LOWER(c.name) = 'guido'
+       AND w.title_ja IN ('カーズ', 'カーズ／クロスロード')`
   );
   await pool.query(
     `DELETE FROM character_voices cv
      USING characters c, works w
      WHERE cv.character_id = c.character_id AND cv.work_id = w.work_id
-       AND c.name_ja = 'グイド' AND w.title_ja IN ('カーズ', 'カーズ／クロスロード')`
+       AND c.name_ja = 'グイド' AND LOWER(c.name) = 'guido'
+       AND w.title_ja IN ('カーズ', 'カーズ／クロスロード')`
   );
 
   await pool.query(
@@ -206,7 +218,7 @@ try {
   const duplicateGroups = await pool.query(`
     SELECT name_ja, ARRAY_AGG(character_id ORDER BY (name = name_ja) DESC, character_id) AS character_ids
     FROM characters
-    WHERE name_ja IS NOT NULL
+    WHERE name_ja IS NOT NULL AND name_ja <> 'グイド'
     GROUP BY name_ja
     HAVING COUNT(*) > 1
   `);
