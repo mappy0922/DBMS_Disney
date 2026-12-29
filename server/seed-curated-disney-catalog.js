@@ -111,6 +111,8 @@ try {
     );
   }
 
+  await pool.query("DELETE FROM characters WHERE name_ja = 'ライリーのパパとママ'");
+
   await pool.query(
     `DELETE FROM character_works cw
      USING characters c, works w

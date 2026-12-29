@@ -31,9 +31,21 @@ import joyImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6
 import disgustImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_0e6f16bf.jpeg";
 import fearImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_f07b0c98.jpeg";
 import sadnessImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_d421b6c3.jpeg";
-import rileyParentsImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_ad00e6b2.jpeg";
+import jillImage from "../jiru.jpg";
+import billImage from "../biru.jpg";
+import breeImage from "../buri.jpg";
+import bloofyImage from "../bulufi.jpg";
+import pouchyImage from "../poti.jpg";
+import lanceImage from "../ransu.jpg";
+import coachRobertsImage from "../robatu.jpg";
 import rileyImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_8c1f5319.jpeg";
 import angerImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_94cba8a3.jpeg";
+import anxietyImage from "../thumb_insidehead2_chara_anxiety_b7bc17ff.jpeg";
+import embarrassmentImage from "../thumb_insidehead2_chara_embarassment_09993d83.jpeg";
+import ennuiImage from "../thumb_insidehead2_chara_ennui_19690bdf.jpeg";
+import envyImage from "../thumb_insidehead2_chara_envy_6c461524.jpeg";
+import valImage from "../oltis.jpg";
+import graceImage from "../gureisu.jpg";
 
 const characterImages = {
   "ビンボン": bingBongImage,
@@ -42,8 +54,20 @@ const characterImages = {
   "ビビリ": fearImage,
   "カナシミ": sadnessImage,
   "ライリー": rileyImage,
-  "ライリーのパパとママ": rileyParentsImage,
+  "ジル": jillImage,
+  "ビル": billImage,
+  "ブリー": breeImage,
+  "ブルーフィー": bloofyImage,
+  "ポーチー": pouchyImage,
+  "ランス": lanceImage,
+  "ロバーツコーチ": coachRobertsImage,
   "イカリ": angerImage,
+  "シンパイ": anxietyImage,
+  "ハズカシ": embarrassmentImage,
+  "ダリィ": ennuiImage,
+  "イイナー": envyImage,
+  "ヴァル・オルティス": valImage,
+  "グレイス": graceImage,
   "Mr.インクレディブル": bobImage,
   "ボブ＜Mr.インクレディブル＞": bobImage,
   "イラスティガール": helenImage,
@@ -170,7 +194,11 @@ function App() {
       traits: row.personality || "",
       personality: row.personality || "",
       works: row.works?.length ? row.works : (sample?.film ? [sample.film] : []),
-      film: row.works?.includes("Mr.インクレディブル")
+      film: row.name === "グレイス"
+        ? "インサイド・ヘッド２"
+        : row.name === "ジル" || row.name === "ビル"
+          ? "インサイド・ヘッド/インサイド・ヘッド2"
+        : row.works?.includes("Mr.インクレディブル")
         ? "Mr.インクレディブル"
         : row.works?.length ? row.works.join("/") : (sample?.film || "作品未登録"),
       voice: row.voices?.length ? row.voices.join("・") : (sample?.voice || "未登録"),
