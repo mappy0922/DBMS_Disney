@@ -26,8 +26,24 @@ import jackJackImage from "../12452_12531_12463_12524_12487_12451_12502_12523_12
 import syndromeImage from "../images.webp";
 import mirageImage from "../images.jpg";
 import huffImage from "../ダウンロード.jpg";
+import bingBongImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_5d8b07f0.jpeg";
+import joyImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_294b28a0.jpeg";
+import disgustImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_0e6f16bf.jpeg";
+import fearImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_f07b0c98.jpeg";
+import sadnessImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_d421b6c3.jpeg";
+import rileyParentsImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_ad00e6b2.jpeg";
+import rileyImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_8c1f5319.jpeg";
+import angerImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_94cba8a3.jpeg";
 
 const characterImages = {
+  "ビンボン": bingBongImage,
+  "ヨロコビ": joyImage,
+  "ムカムカ": disgustImage,
+  "ビビリ": fearImage,
+  "カナシミ": sadnessImage,
+  "ライリー": rileyImage,
+  "ライリーのパパとママ": rileyParentsImage,
+  "イカリ": angerImage,
   "Mr.インクレディブル": bobImage,
   "ボブ＜Mr.インクレディブル＞": bobImage,
   "イラスティガール": helenImage,
@@ -156,7 +172,7 @@ function App() {
       works: row.works?.length ? row.works : (sample?.film ? [sample.film] : []),
       film: row.works?.includes("Mr.インクレディブル")
         ? "Mr.インクレディブル"
-        : row.works?.length ? row.works.join("・") : (sample?.film || "作品未登録"),
+        : row.works?.length ? row.works.join("/") : (sample?.film || "作品未登録"),
       voice: row.voices?.length ? row.voices.join("・") : (sample?.voice || "未登録"),
       scene: sample?.scene || "登場シーン未登録",
       emoji: sample?.emoji || "✨",

@@ -23,4 +23,13 @@ export const curatedCharacterVoices = [
   { character: "ハフ", work: "Mr.インクレディブル", actor: "小倉智昭", language: "日本語" },
   { character: "アンダーマイナー", work: "Mr.インクレディブル", actor: "高田延彦", language: "日本語" },
   { character: "ミラージュ", work: "Mr.インクレディブル", actor: "渡辺美佐", language: "日本語" },
+  { character: "ヨロコビ", work: "インサイド・ヘッド", actor: "竹内結子", language: "日本語" },
+  { character: "カナシミ", work: "インサイド・ヘッド", actor: "大竹しのぶ", language: "日本語" },
+  { character: "ビンボン", work: "インサイド・ヘッド", actor: "佐藤二朗", language: "日本語" },
+  { character: "ビビリ", work: "インサイド・ヘッド", actor: "落合弘治", language: "日本語" },
+  { character: "イカリ", work: "インサイド・ヘッド", actor: "浦山迅", language: "日本語" },
+  { character: "ムカムカ", work: "インサイド・ヘッド", actor: "小松由佳", language: "日本語" },
+  { character: "ライリー", work: "インサイド・ヘッド", actor: "伊集院茉衣", language: "日本語" },
+  { character: "ライリーのパパとママ", work: "インサイド・ヘッド", actor: "田中敦子", language: "日本語" },
+  { character: "ライリーのパパとママ", work: "インサイド・ヘッド", actor: "花輪英司", language: "日本語" },
 ];
