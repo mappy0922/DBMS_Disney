@@ -38,6 +38,14 @@ import bloofyImage from "../bulufi.jpg";
 import pouchyImage from "../poti.jpg";
 import lanceImage from "../ransu.jpg";
 import coachRobertsImage from "../robatu.jpg";
+import wallEImage from "../wall-e_fc_wall-e_t_3a34847c.jpeg";
+import eveImage from "../eve_fc_wall-e_t_c717cb54.jpeg";
+import moImage from "../m-o_fc_wall-e_t_752a8b4e.jpeg";
+import captainImage from "../captain_fc_wall-e_t_68fd1649.jpeg";
+import autoImage from "../auto_fc_wall-e_t_5ad81f48.jpeg";
+import johnImage from "../jon.jpg";
+import maryImage from "../meary.jpg";
+import bnlChairmanImage from "../theory-shelby-forthright-is-actually-a-good-guy-v0-t0v5y1lxww2e1.webp";
 import rileyImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_8c1f5319.jpeg";
 import angerImage from "../12452_12531_12469_12452_12489_12539_12504_12483_12489_6_94cba8a3.jpeg";
 import anxietyImage from "../thumb_insidehead2_chara_anxiety_b7bc17ff.jpeg";
@@ -61,6 +69,14 @@ const characterImages = {
   "ポーチー": pouchyImage,
   "ランス": lanceImage,
   "ロバーツコーチ": coachRobertsImage,
+  "ウォーリー": wallEImage,
+  "イヴ": eveImage,
+  "モー": moImage,
+  "艦長": captainImage,
+  "オートパイロット（オート）": autoImage,
+  "ジョン": johnImage,
+  "メアリー": maryImage,
+  "BNL会長": bnlChairmanImage,
   "イカリ": angerImage,
   "シンパイ": anxietyImage,
   "ハズカシ": embarrassmentImage,
