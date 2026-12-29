@@ -45,6 +45,18 @@ import ciccioImage from "../tityo.webp";
 import lorenzoImage from "../rorentho.jpg";
 import thunderclapImage from "../inazumadogan.jpg";
 import petCollectorImage from "../pettokorekuta.jpg";
+import carlImage from "../carl_fc_up_t_89aae464.jpeg";
+import russellImage from "../russell_fc_up_t_64ac272a.jpeg";
+import dugImage from "../dug_fc_up_t_9681ac85.jpeg";
+import ellieImage from "../ellie_fc_up_t_9d4125b9.jpeg";
+import charlesImage from "../charles_fc_up_t_b50f6043.jpeg";
+import kevinImage from "../kevin_fc_up_t_6c72c41c.jpeg";
+import alphaImage from "../alpha.jpg";
+import youngEllieImage from "../eri_child.webp";
+import youngCarlImage from "../karu_child.jpg";
+import gammaImage from "../gannma.png";
+import tomImage from "../tomu.jpg";
+import betaImage from "../beta.png";
 import wallEImage from "../wall-e_fc_wall-e_t_3a34847c.jpeg";
 import eveImage from "../eve_fc_wall-e_t_c717cb54.jpeg";
 import moImage from "../m-o_fc_wall-e_t_752a8b4e.jpeg";
@@ -83,6 +95,19 @@ const characterImages = {
   "ロレンツォ": lorenzoImage,
   "イナズマドカン": thunderclapImage,
   "ペット・コレクター": petCollectorImage,
+  "カール・フレドリクセン": carlImage,
+  "ラッセル": russellImage,
+  "ダグ": dugImage,
+  "エリー": ellieImage,
+  "エリー・フレドリクセン": ellieImage,
+  "チャールズ・マンツ": charlesImage,
+  "ケヴィン": kevinImage,
+  "アルファ": alphaImage,
+  "エリー（子供時代）": youngEllieImage,
+  "カール（少年時代）": youngCarlImage,
+  "ガンマ": gammaImage,
+  "トム": tomImage,
+  "ベータ": betaImage,
   "ウォーリー": wallEImage,
   "イヴ": eveImage,
   "モー": moImage,
