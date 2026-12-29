@@ -389,6 +389,7 @@ app.get("/api/characters", requireLogin, async (_request, response) => {
   try {
     const { rows } = await pool.query(
       `SELECT c.character_id, COALESCE(c.name_ja, c.name) AS name, c.description, c.personality, c.species_id, c.created_at,
+              COALESCE(voice_data.names, ARRAY[]::varchar[]) AS voices,
               COALESCE(ARRAY_AGG(DISTINCT w.title_ja ORDER BY w.title_ja)
                 FILTER (WHERE w.work_id IS NOT NULL AND w.title_ja IS NOT NULL
                   AND w.title_ja NOT IN ('ディズニー プリンセス', 'ディズニーヴィランズ', 'ミッキー＆フレンズ')),
@@ -396,8 +397,14 @@ app.get("/api/characters", requireLogin, async (_request, response) => {
        FROM characters c
        LEFT JOIN character_works cw ON cw.character_id = c.character_id
        LEFT JOIN works w ON w.work_id = cw.work_id
+       LEFT JOIN LATERAL (
+         SELECT ARRAY_AGG(DISTINCT va.name ORDER BY va.name) AS names
+         FROM character_voices cv
+         JOIN voice_actors va ON va.voice_actor_id = cv.voice_actor_id
+         WHERE cv.character_id = c.character_id
+       ) voice_data ON TRUE
        WHERE c.name_ja IS NOT NULL
-       GROUP BY c.character_id
+       GROUP BY c.character_id, voice_data.names
        ORDER BY COALESCE(c.name_ja, c.name)`
     );
     response.json(rows);

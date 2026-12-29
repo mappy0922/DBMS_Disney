@@ -1,6 +1,7 @@
 import "dotenv/config";
 import pg from "pg";
 import { curatedFilms } from "./curated-disney-data.js";
+import { curatedCharacterVoices } from "./curated-voice-data.js";
 import { officialDisneyFilms } from "./official-disney-data.js";
 
 const { Pool } = pg;
@@ -78,6 +79,36 @@ try {
         [japaneseName, sourceName]
       );
     }
+  }
+
+  for (const credit of curatedCharacterVoices) {
+    const character = await pool.query(
+      `SELECT character_id FROM characters WHERE name_ja = $1
+       ORDER BY (name = name_ja) DESC, character_id LIMIT 1`,
+      [credit.character]
+    );
+    const work = await pool.query(
+      "SELECT work_id FROM works WHERE title_ja = $1 ORDER BY work_id LIMIT 1",
+      [credit.work]
+    );
+    if (!character.rows.length || !work.rows.length) {
+      throw new Error(`Character or work missing for voice credit: ${credit.character}`);
+    }
+    let actor = await pool.query(
+      "SELECT voice_actor_id FROM voice_actors WHERE name = $1 AND language = $2 ORDER BY voice_actor_id LIMIT 1",
+      [credit.actor, credit.language]
+    );
+    if (!actor.rows.length) {
+      actor = await pool.query(
+        "INSERT INTO voice_actors (name, language) VALUES ($1, $2) RETURNING voice_actor_id",
+        [credit.actor, credit.language]
+      );
+    }
+    await pool.query(
+      `INSERT INTO character_voices (character_id, voice_actor_id, work_id)
+       VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+      [character.rows[0].character_id, actor.rows[0].voice_actor_id, work.rows[0].work_id]
+    );
   }
 
   const duplicateGroups = await pool.query(`
