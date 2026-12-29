@@ -32,7 +32,7 @@ export const curatedFilms = [
   { source: "Soul", title: "ソウルフル・ワールド", characters: [["Joe Gardner", "ジョー・ガードナー"], ["22", "22番"], ["Moonwind", "ムーンウィンド"]] },
   { source: "Elemental", title: "マイ・エレメント", characters: [["Ember Lumen", "エンバー・ルーメン"], ["Wade Ripple", "ウェイド・リップル"], ["Clod", "クロッド"], ["Gale Cumulus", "ゲイル"]] },
   // Pixar catalog entries below follow the Japanese names shown on Disney's official Pixar page.
-  { source: "Luca", title: "あの夏のルカ", characters: [["Luca Paguro", "ルカ"], ["Alberto Scorfano", "アルベルト"], ["Giulia Marcovaldo", "ジュリア"], ["Massimo Marcovaldo", "マッシモ"], ["Machiavelli", "マキャベリ"]] },
+  { source: "Luca", title: "あの夏のルカ", characters: [["Luca Paguro", "ルカ"], ["Alberto Scorfano", "アルベルト"], ["Giulia Marcovaldo", "ジュリア"], ["Massimo Marcovaldo", "マッシモ"], ["Machiavelli", "マキャベリ"], ["Ercole Visconti", "エルコレ"], ["Daniela Paguro", "ダニエラ"], ["Lorenzo Paguro", "ロレンツォ"], ["Ciccio", "チッチョ"], ["Guido", "グイド"]] },
   { source: "Incredibles 2", title: "インクレディブル・ファミリー", characters: [["Mr. Incredible", "ボブ＜Mr.インクレディブル＞"], ["Elastigirl", "ヘレン＜イラスティガール＞"], ["Violet Parr", "ヴァイオレット"], ["Dash Parr", "ダッシュ"], ["Jack-Jack Parr", "ジャック・ジャック"], ["Frozone", "フロゾン"], ["Edna Mode", "エドナ・モード"], ["Screenslaver", "スクリーンスレイヴァー"], ["Underminer", "アンダーマイナー"]] },
   { source: "Inside Out", title: "インサイド・ヘッド", characters: [["Joy", "ヨロコビ"], ["Sadness", "カナシミ"], ["Anger", "イカリ"], ["Fear", "ビビリ"], ["Disgust", "ムカムカ"], ["Riley Andersen", "ライリー"], ["Bing Bong", "ビンボン"]] },
   { source: "WALL-E", title: "ウォーリー", characters: [["WALL-E", "ウォーリー"], ["EVE", "イヴ"], ["M-O", "モー"], ["AUTO", "オートパイロット（オート）"], ["Captain B. McCrea", "艦長"], ["John", "ジョン"], ["Mary", "メアリー"], ["BNL Chairman", "BNL会長"]] },
