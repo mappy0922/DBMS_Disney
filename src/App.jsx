@@ -57,6 +57,12 @@ import youngCarlImage from "../karu_child.jpg";
 import gammaImage from "../gannma.png";
 import tomImage from "../tomu.jpg";
 import betaImage from "../beta.png";
+import mcqueenImage from "../lightning-mcqueen_fc_cars_t_966e6979.jpeg";
+import materImage from "../mater_fc_cars_t_39b9b2a0.jpeg";
+import sallyImage from "../sally_fc_cars_t_3b5d951a.jpeg";
+import docHudsonImage from "../doc-hudson_fc_cars_t_7fbd07c0.jpeg";
+import fillmoreImage from "../fillmore_fc_cars_t_9a7670a9.jpeg";
+import ramoneImage from "../ramone_fc_cars_t_ba38e93d.jpeg";
 import wallEImage from "../wall-e_fc_wall-e_t_3a34847c.jpeg";
 import eveImage from "../eve_fc_wall-e_t_c717cb54.jpeg";
 import moImage from "../m-o_fc_wall-e_t_752a8b4e.jpeg";
@@ -108,6 +114,13 @@ const characterImages = {
   "ガンマ": gammaImage,
   "トム": tomImage,
   "ベータ": betaImage,
+  "ライトニング・マックィーン": mcqueenImage,
+  "メーター": materImage,
+  "サリー": sallyImage,
+  "サリー・カレーラ": sallyImage,
+  "ドック・ハドソン": docHudsonImage,
+  "フィルモア": fillmoreImage,
+  "ラモーン": ramoneImage,
   "ウォーリー": wallEImage,
   "イヴ": eveImage,
   "モー": moImage,
@@ -251,6 +264,8 @@ function App() {
       works: row.works?.length ? row.works : (sample?.film ? [sample.film] : []),
       film: row.name === "グレイス"
         ? "インサイド・ヘッド２"
+        : row.name === "グイド"
+          ? "あの夏のルカ"
         : row.name === "ジル" || row.name === "ビル"
           ? "インサイド・ヘッド/インサイド・ヘッド2"
         : row.works?.includes("Mr.インクレディブル")

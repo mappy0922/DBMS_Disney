@@ -113,6 +113,18 @@ try {
 
   await pool.query("DELETE FROM characters WHERE name_ja = 'ライリーのパパとママ'");
   await pool.query("DELETE FROM characters WHERE name_ja = 'コンピュータ'");
+  await pool.query(
+    `DELETE FROM character_works cw
+     USING characters c, works w
+     WHERE cw.character_id = c.character_id AND cw.work_id = w.work_id
+       AND c.name_ja = 'グイド' AND w.title_ja IN ('カーズ', 'カーズ／クロスロード')`
+  );
+  await pool.query(
+    `DELETE FROM character_voices cv
+     USING characters c, works w
+     WHERE cv.character_id = c.character_id AND cv.work_id = w.work_id
+       AND c.name_ja = 'グイド' AND w.title_ja IN ('カーズ', 'カーズ／クロスロード')`
+  );
 
   await pool.query(
     `DELETE FROM character_works cw
@@ -121,6 +133,75 @@ try {
        AND c.name_ja = 'バック（ホーム・オン・ザ・レンジ）'
        AND w.title_ja = 'アーロと少年'`
   );
+
+  // Older catalog imports used the same short label for different characters.
+  // Move each work-specific link to the formal character record before removing
+  // an obsolete alias record (for example, Cars' Sally and Sulley).
+  const characterAliases = [
+    { alias: "サリー", canonical: "サリー・カレーラ", work: "カーズ" },
+    { alias: "サリー", canonical: "ジェームズ・P・サリバン（サリー）", work: "モンスターズ・インク" },
+  ];
+  for (const { alias, canonical, work } of characterAliases) {
+    const targetResult = await pool.query(
+      "SELECT character_id FROM characters WHERE name_ja = $1 ORDER BY character_id LIMIT 1",
+      [canonical]
+    );
+    if (!targetResult.rows.length) continue;
+    const targetId = targetResult.rows[0].character_id;
+    const aliasResult = await pool.query(
+      "SELECT character_id FROM characters WHERE name_ja = $1 AND character_id <> $2",
+      [alias, targetId]
+    );
+    for (const { character_id: aliasId } of aliasResult.rows) {
+      await pool.query(
+        `INSERT INTO character_works (character_id, work_id)
+         SELECT $1, cw.work_id FROM character_works cw JOIN works w ON w.work_id = cw.work_id
+         WHERE cw.character_id = $2 AND w.title_ja = $3 ON CONFLICT DO NOTHING`,
+        [targetId, aliasId, work]
+      );
+      await pool.query(
+        `DELETE FROM character_works cw USING works w
+         WHERE cw.work_id = w.work_id AND cw.character_id = $1 AND w.title_ja = $2`,
+        [aliasId, work]
+      );
+      await pool.query(
+        `INSERT INTO character_voices (character_id, voice_actor_id, work_id)
+         SELECT $1, cv.voice_actor_id, cv.work_id FROM character_voices cv JOIN works w ON w.work_id = cv.work_id
+         WHERE cv.character_id = $2 AND w.title_ja = $3 ON CONFLICT DO NOTHING`,
+        [targetId, aliasId, work]
+      );
+      await pool.query(
+        `DELETE FROM character_voices cv USING works w
+         WHERE cv.work_id = w.work_id AND cv.character_id = $1 AND w.title_ja = $2`,
+        [aliasId, work]
+      );
+      await pool.query(
+        `INSERT INTO scene_characters (scene_id, character_id)
+         SELECT sc.scene_id, $1 FROM scene_characters sc JOIN scenes s ON s.scene_id = sc.scene_id
+         JOIN works w ON w.work_id = s.work_id
+         WHERE sc.character_id = $2 AND w.title_ja = $3 ON CONFLICT DO NOTHING`,
+        [targetId, aliasId, work]
+      );
+      await pool.query(
+        `DELETE FROM scene_characters sc USING scenes s, works w
+         WHERE sc.scene_id = s.scene_id AND s.work_id = w.work_id
+           AND sc.character_id = $1 AND w.title_ja = $2`,
+        [aliasId, work]
+      );
+    }
+  }
+  await pool.query(`
+    DELETE FROM characters c
+    WHERE c.name_ja = 'サリー'
+      AND NOT EXISTS (SELECT 1 FROM character_works cw WHERE cw.character_id = c.character_id)
+      AND NOT EXISTS (SELECT 1 FROM character_voices cv WHERE cv.character_id = c.character_id)
+      AND NOT EXISTS (SELECT 1 FROM scene_characters sc WHERE sc.character_id = c.character_id)
+      AND NOT EXISTS (SELECT 1 FROM character_goods cg WHERE cg.character_id = c.character_id)
+      AND NOT EXISTS (SELECT 1 FROM favorites f WHERE f.character_id = c.character_id)
+      AND NOT EXISTS (SELECT 1 FROM account_favorites af WHERE af.character_id = c.character_id)
+      AND NOT EXISTS (SELECT 1 FROM character_relationships cr
+                      WHERE cr.character_id = c.character_id OR cr.related_character_id = c.character_id)
+  `);
 
   const duplicateGroups = await pool.query(`
     SELECT name_ja, ARRAY_AGG(character_id ORDER BY (name = name_ja) DESC, character_id) AS character_ids
