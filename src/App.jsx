@@ -63,6 +63,10 @@ import sallyImage from "../sally_fc_cars_t_3b5d951a.jpeg";
 import docHudsonImage from "../doc-hudson_fc_cars_t_7fbd07c0.jpeg";
 import fillmoreImage from "../fillmore_fc_cars_t_9a7670a9.jpeg";
 import ramoneImage from "../ramone_fc_cars_t_ba38e93d.jpeg";
+import finnImage from "../finn_fc_cars2_t_eb42ab90.jpeg";
+import holleyImage from "../holley_fc_cars2_t_df41da06.jpeg";
+import francescoImage from "../francesco_fc_cars2_t_90695d42.jpeg";
+import professorZImage from "../professor-z_fc_cars2_t_4d95d573.jpeg";
 import wallEImage from "../wall-e_fc_wall-e_t_3a34847c.jpeg";
 import eveImage from "../eve_fc_wall-e_t_c717cb54.jpeg";
 import moImage from "../m-o_fc_wall-e_t_752a8b4e.jpeg";
@@ -116,8 +120,11 @@ const characterImages = {
   "ベータ": betaImage,
   "ライトニング・マックィーン": mcqueenImage,
   "メーター": materImage,
-  "サリー": sallyImage,
   "サリー・カレーラ": sallyImage,
+  "フィン・マックミサイル": finnImage,
+  "ホリー・シフトウェル": holleyImage,
+  "フランチェスコ・ベルヌーイ": francescoImage,
+  "ザンダップ教授": professorZImage,
   "ドック・ハドソン": docHudsonImage,
   "フィルモア": fillmoreImage,
   "ラモーン": ramoneImage,
