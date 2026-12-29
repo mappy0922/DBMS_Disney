@@ -9,6 +9,8 @@
     "dev:api": "node --watch server/index.js",
     "dev:all": "concurrently \"npm:dev\" \"npm:dev:api\"",
     "start:api": "node server/index.js",
+    "import:characters": "node server/import-disney-characters.js",
+    "seed:curated-catalog": "node server/seed-curated-disney-catalog.js",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",

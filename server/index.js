@@ -19,6 +19,9 @@ const pool = new Pool({
 
 app.use(express.json({ limit: "4mb" }));
 
+await pool.query("ALTER TABLE characters ADD COLUMN IF NOT EXISTS name_ja VARCHAR(150)");
+await pool.query("ALTER TABLE works ADD COLUMN IF NOT EXISTS title_ja VARCHAR(200)");
+
 const jwtSecret = process.env.JWT_SECRET;
 if (!jwtSecret) throw new Error("JWT_SECRETを.envに設定してください。");
 
@@ -385,8 +388,17 @@ app.get("/api/health", async (_request, response) => {
 app.get("/api/characters", requireLogin, async (_request, response) => {
   try {
     const { rows } = await pool.query(
-      `SELECT character_id, name, description, personality, species_id, created_at
-       FROM characters ORDER BY character_id`
+      `SELECT c.character_id, COALESCE(c.name_ja, c.name) AS name, c.description, c.personality, c.species_id, c.created_at,
+              COALESCE(ARRAY_AGG(DISTINCT w.title_ja ORDER BY w.title_ja)
+                FILTER (WHERE w.work_id IS NOT NULL AND w.title_ja IS NOT NULL
+                  AND w.title_ja NOT IN ('ディズニー プリンセス', 'ディズニーヴィランズ', 'ミッキー＆フレンズ')),
+                ARRAY[]::varchar[]) AS works
+       FROM characters c
+       LEFT JOIN character_works cw ON cw.character_id = c.character_id
+       LEFT JOIN works w ON w.work_id = cw.work_id
+       WHERE c.name_ja IS NOT NULL
+       GROUP BY c.character_id
+       ORDER BY COALESCE(c.name_ja, c.name)`
     );
     response.json(rows);
   } catch (error) {
@@ -402,8 +414,8 @@ app.post("/api/characters", requireLogin, async (request, response) => {
   }
   try {
     const { rows } = await pool.query(
-      `INSERT INTO characters (name, description, personality)
-       VALUES ($1, $2, $3)
+      `INSERT INTO characters (name, name_ja, description, personality)
+       VALUES ($1, $1, $2, $3)
        RETURNING character_id, name, description, personality, species_id, created_at`,
       [name.trim(), description, personality]
     );
@@ -426,7 +438,7 @@ app.put("/api/characters/:id", requireLogin, async (request, response) => {
   try {
     const { rows } = await pool.query(
       `UPDATE characters
-       SET name = $1, description = $2, personality = $3
+       SET name = $1, name_ja = $1, description = $2, personality = $3
        WHERE character_id = $4
        RETURNING character_id, name, description, personality, species_id, created_at`,
       [name.trim(), description, personality, id]
