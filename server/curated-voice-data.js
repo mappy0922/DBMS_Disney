@@ -18,6 +18,8 @@ export const curatedCharacterVoices = [
   { character: "ブッチ", work: "アーロと少年", actor: "松重豊", language: "日本語" },
   { character: "ナッシュ", work: "アーロと少年", actor: "八嶋智人", language: "日本語" },
   { character: "ラムジー", work: "アーロと少年", actor: "片桐はいり", language: "日本語" },
+  { character: "イナズマドカン", work: "アーロと少年", actor: "落合弘治", language: "日本語" },
+  { character: "ペット・コレクター", work: "アーロと少年", actor: "かぬか光明", language: "日本語" },
   { character: "ボブ＜Mr.インクレディブル＞", work: "Mr.インクレディブル", actor: "三浦友和", language: "日本語" },
   { character: "ヘレン＜イラスティガール＞", work: "Mr.インクレディブル", actor: "黒木瞳", language: "日本語" },
   { character: "シンドローム", work: "Mr.インクレディブル", actor: "宮迫博之", language: "日本語" },

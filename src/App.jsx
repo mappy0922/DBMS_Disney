@@ -43,6 +43,8 @@ import guidoImage from "../guido.png";
 import danielaImage from "../daniera.webp";
 import ciccioImage from "../tityo.webp";
 import lorenzoImage from "../rorentho.jpg";
+import thunderclapImage from "../inazumadogan.jpg";
+import petCollectorImage from "../pettokorekuta.jpg";
 import wallEImage from "../wall-e_fc_wall-e_t_3a34847c.jpeg";
 import eveImage from "../eve_fc_wall-e_t_c717cb54.jpeg";
 import moImage from "../m-o_fc_wall-e_t_752a8b4e.jpeg";
@@ -79,6 +81,8 @@ const characterImages = {
   "ダニエラ": danielaImage,
   "チッチョ": ciccioImage,
   "ロレンツォ": lorenzoImage,
+  "イナズマドカン": thunderclapImage,
+  "ペット・コレクター": petCollectorImage,
   "ウォーリー": wallEImage,
   "イヴ": eveImage,
   "モー": moImage,
