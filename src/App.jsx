@@ -136,6 +136,20 @@ import toyFiveAtlasImage from "../thumb_toy5_chara_atlas_01-1_08d19efd.jpeg";
 import toyFiveSmartyPantsImage from "../thumb_toy5_chara_smartypants_958cca55.jpeg";
 import toyFiveLilyPadImage from "../thumb_toy5_chara_lilypad_f8b9b862.jpeg";
 import toyFiveBonnieImage from "../thumb_toy5_chara_bonnie_395a32de.jpeg";
+import toyFiveKarenBeverlyImage from "../karen.png";
+import toyFiveCombatCarlImage from "../konbatto.jpg";
+import toyFiveDollyImage from "../dori.jpg";
+import toyFiveTrixieImage from "../torikusi.png";
+import toyFiveButtercupImage from "../batakappu.png";
+import toyFiveMrPricklepantsImage from "../mr.purikkurupantu.png";
+import lightyearAlishaImage from "../12461_12515_12521_thumb_12496_12474_12539_12521_12452_1_8dfcd9b7.jpeg";
+import lightyearDarbyImage from "../12461_12515_12521_thumb_12496_12474_12539_12521_12452_1_153b70d1.jpeg";
+import lightyearMoImage from "../12461_12515_12521_thumb_12496_12474_12539_12521_12452_1_c69e88e5.jpeg";
+import lightyearIzzyImage from "../12461_12515_12521_thumb_12496_12474_12539_12521_12452_1_6b0ac3c9.jpeg";
+import lightyearSoxImage from "../12461_12515_12521_thumb_12496_12474_12539_12521_12452_1_17933286.jpeg";
+import lightyearBurnsideImage from "../bansaido.jpg";
+import lightyearIvanImage from "../ivan.jpg";
+import lightyearZurgImage from "../zagu.png";
 import toyAndyImage from "../andi.jpg";
 import toySlinkyDogImage from "../surinki.jpg";
 import toyDuckyImage from "../dakki.png";
@@ -144,6 +158,19 @@ import toyMrPotatoHeadImage from "../mr_poteto.jpg";
 import toyMrsPotatoHeadImage from "../ms_poteto.jpg";
 
 const characterImages = {
+  "アリーシャ・ホーソーン": lightyearAlishaImage,
+  "バーンサイド司令官": lightyearBurnsideImage,
+  "アイヴァン": lightyearIvanImage,
+  "ザーグ": lightyearZurgImage,
+  "ダービー": lightyearDarbyImage,
+  "イジー・ホーソーン": lightyearIzzyImage,
+  "ソックス": lightyearSoxImage,
+  "カレン・ビバリー": toyFiveKarenBeverlyImage,
+  "コンバット・カール": toyFiveCombatCarlImage,
+  "ドーリー": toyFiveDollyImage,
+  "トリクシー": toyFiveTrixieImage,
+  "バターカップ": toyFiveButtercupImage,
+  "ミスター・プリックルパンツ": toyFiveMrPricklepantsImage,
   "ロッツォ": toyLotsoImage,
   "グリーンアーミーメン": toyArmyMenImage,
   "ブルズアイ": toyBullseyeImage,
@@ -383,12 +410,15 @@ function App() {
   const normalizeCharacter = (row, index = 0) => {
     const sample = initialCharacters.find(item => item.name === row.name);
     const isToyStoryFiveBlaze = row.name === "ブレイズ" && row.works?.some(work => work === "トイ・ストーリー５" || work === "Toy Story 5");
+    const isLightyearMo = row.name === "モー" && row.works?.includes("バズ・ライトイヤー");
     return {
       id: row.character_id,
       displayNumber: index + 1,
       name: row.name,
-      image: isToyStoryFiveBlaze
-        ? toyFiveBlazeImage
+      image: isLightyearMo
+        ? lightyearMoImage
+        : isToyStoryFiveBlaze
+          ? toyFiveBlazeImage
         : row.name === "グイド" && row.works?.includes("カーズ")
         ? carsGuidoImage
         : characterImages[row.name] || sample?.image || null,

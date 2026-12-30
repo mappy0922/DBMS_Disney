@@ -397,10 +397,33 @@ try {
                       WHERE cr.character_id = c.character_id OR cr.related_character_id = c.character_id)
   `);
 
+  const lightyearTitle = "\u30d0\u30ba\u30fb\u30e9\u30a4\u30c8\u30a4\u30e4\u30fc";
+  await pool.query(
+    `DELETE FROM character_voices cv
+     USING characters c, works w
+     WHERE cv.character_id = c.character_id AND cv.work_id = w.work_id
+       AND c.name = 'M-O' AND w.title_ja = $1`,
+    [lightyearTitle]
+  );
+  await pool.query(
+    `DELETE FROM scene_characters sc
+     USING characters c, scenes s, works w
+     WHERE sc.character_id = c.character_id AND sc.scene_id = s.scene_id
+       AND s.work_id = w.work_id AND c.name = 'M-O' AND w.title_ja = $1`,
+    [lightyearTitle]
+  );
+  await pool.query(
+    `DELETE FROM character_works cw
+     USING characters c, works w
+     WHERE cw.character_id = c.character_id AND cw.work_id = w.work_id
+       AND c.name = 'M-O' AND w.title_ja = $1`,
+    [lightyearTitle]
+  );
+
   const duplicateGroups = await pool.query(`
     SELECT name_ja, ARRAY_AGG(character_id ORDER BY (name = name_ja) DESC, character_id) AS character_ids
     FROM characters
-    WHERE name_ja IS NOT NULL AND name_ja <> 'グイド' AND name_ja <> 'ブレイズ'
+    WHERE name_ja IS NOT NULL AND name_ja <> 'グイド' AND name_ja <> 'ブレイズ' AND name_ja <> '\u30e2\u30fc'
     GROUP BY name_ja
     HAVING COUNT(*) > 1
   `);
