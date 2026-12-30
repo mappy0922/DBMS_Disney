@@ -102,6 +102,20 @@ import ennuiImage from "../thumb_insidehead2_chara_ennui_19690bdf.jpeg";
 import envyImage from "../thumb_insidehead2_chara_envy_6c461524.jpeg";
 import valImage from "../oltis.jpg";
 import graceImage from "../gureisu.jpg";
+import soulJoeImage from "../joe_fc_soul_t_acf5fbad.jpeg";
+import soul22Image from "../22_fc_soul_t_5d573838.jpeg";
+import soulCounselorsImage from "../counselors_fc_soul_t_d097a578.jpeg";
+import soulDorotheaImage from "../dorothea_fc_soul_t_07412f72.jpeg";
+import soulLibbaImage from "../libba_fc_soul_t_0ed37727.jpeg";
+import soulCurlyImage from "../curly.jpg";
+import soulConnieImage from "../koni.jpg";
+import soulStreetMusicianImage from "../streetmusian.png";
+import soulDezImage from "../dezu.jpg";
+import soulTerryImage from "../teri.jpg";
+import soulPaulImage from "../poru.webp";
+import soulMoonwindImage from "../moonwind.jpg";
+import soulMelbaImage from "../meruba.png";
+import soulDoctorImage from "../isi.png";
 
 const characterImages = {
   "ビンボン": bingBongImage,
@@ -158,6 +172,20 @@ const characterImages = {
   "マック": mackImage,
   "ミス・フリッター": missFritterImage,
   "レッド": redImage,
+  "ジョー・ガードナー": soulJoeImage,
+  "22番": soul22Image,
+  "ジェリー（カウンセラー）": soulCounselorsImage,
+  "ドロシア・ウィリアムス": soulDorotheaImage,
+  "リバ・ガードナー": soulLibbaImage,
+  "カーリー": soulCurlyImage,
+  "コニー": soulConnieImage,
+  "ストリートミュージシャン": soulStreetMusicianImage,
+  "デズ": soulDezImage,
+  "テリー": soulTerryImage,
+  "ポール": soulPaulImage,
+  "ムーンウィンド": soulMoonwindImage,
+  "メルバ": soulMelbaImage,
+  "医師": soulDoctorImage,
   "フィン・マックミサイル": finnImage,
   "ホリー・シフトウェル": holleyImage,
   "フランチェスコ・ベルヌーイ": francescoImage,
@@ -256,6 +284,12 @@ function App() {
     { label: "8文字以上", valid: authForm.password.length >= 8 },
   ];
   const passwordIsValid = passwordRules.every(rule => rule.valid);
+  const changeAuthMode = mode => {
+    setAuthMode(mode);
+    setAuthForm({ username: "", email: "", password: "", avatarData: null });
+    setAvatarPreview("");
+    setAuthError("");
+  };
   const [characters, setCharacters] = useState([]);
   const [charactersLoading, setCharactersLoading] = useState(true);
   const [charactersError, setCharactersError] = useState("");
@@ -542,8 +576,8 @@ function App() {
     try {
       const fields = new FormData(event.currentTarget);
       const submittedValues = {
-        username: String(fields.get("username") || "").trim(),
-        password: String(fields.get("password") || ""),
+        username: String(fields.get(authMode === "login" ? "login_username" : "register_username") || "").trim(),
+        password: String(fields.get(authMode === "login" ? "login_password" : "register_password") || ""),
         ...(authMode === "register" ? { email: String(fields.get("email") || "").trim(), avatarData: authForm.avatarData } : {}),
       };
       const response = await fetch(`/api/auth/${authMode === "register" ? "register" : "login"}`, {
@@ -574,7 +608,7 @@ function App() {
   };
 
   if (recoveryFlow) return <main className="auth-screen"><section className="auth-panel"><div className="auth-form-wrap"><h1 className="auth-title">ディズニーキャラクター図鑑</h1><h2 className="recovery-title">{recoveryFlow === "username" ? "ユーザー名をお忘れですか？" : "パスワードをお忘れですか？"}</h2><form className="auth-form" onSubmit={requestRecovery}>{recoveryFlow === "username" ? <><label>登録メールアドレス<input type="email" autoComplete="email" value={recoveryEmail} onChange={event => setRecoveryEmail(event.target.value)} required/></label><label>パスワード<input type="password" autoComplete="current-password" value={recoveryCurrentPassword} onChange={event => setRecoveryCurrentPassword(event.target.value)} required/></label>{recoveredUsername && <p className="recovered-username">ユーザー名：{recoveredUsername}</p>}</> : <><label>ユーザー名<input value={recoveryIdentifier} onChange={event => setRecoveryIdentifier(event.target.value)} required/></label><label>登録メールアドレス<input type="email" value={recoveryEmail} onChange={event => setRecoveryEmail(event.target.value)} required/></label><label>新しいパスワード<input type="password" minLength={8} value={recoveryPassword} onChange={event => setRecoveryPassword(event.target.value)} required/></label><label>新しいパスワード（確認用）<input type="password" minLength={8} value={recoveryPasswordConfirmation} onChange={event => setRecoveryPasswordConfirmation(event.target.value)} required/></label></>}{recoveryError && <div className="auth-error" role="alert">{recoveryError}</div>}{recoveryMessage && <div className="settings-success" role="status">{recoveryMessage}</div>}<button className="auth-submit">{recoveryFlow === "username" ? recoveredUsername ? "ユーザー名を確認しました" : "ユーザー名を確認" : "パスワードを再設定"}</button><button type="button" className="recovery-back" onClick={() => { setRecoveryFlow(""); setRecoveryMessage(""); setRecoveryError(""); setRecoveredUsername(""); }}>ログイン画面に戻る</button></form></div></section></main>;
-  if (!auth) return <main className="auth-screen"><section className="auth-panel"><div className="auth-form-wrap"><h1 className="auth-title">ディズニーキャラクター図鑑</h1><div className="auth-tabs"><button className={authMode === "login" ? "active" : ""} onClick={() => { setAuthMode("login"); setAuthError(""); }}>ログイン</button><button className={authMode === "register" ? "active" : ""} onClick={() => { setAuthMode("register"); setAuthError(""); }}>新規登録</button></div><form className="auth-form" autoComplete={authMode === "login" ? "off" : "on"} onSubmit={submitAuth}><label>ユーザー名<input name="username" autoComplete={authMode === "login" ? "off" : "username"} minLength={3} maxLength={50} value={authForm.username} onChange={event => setAuthForm({ ...authForm, username: event.target.value })} placeholder="ユーザー名" required/></label>{authMode === "register" && <label>メールアドレス<input type="email" name="email" autoComplete="email" value={authForm.email} onChange={event => setAuthForm({ ...authForm, email: event.target.value })} placeholder="メールアドレス" required/></label>}<label>パスワード<input type="password" name="password" autoComplete={authMode === "login" ? "off" : "new-password"} data-lpignore={authMode === "login" ? "true" : undefined} minLength={authMode === "register" ? 8 : undefined} value={authForm.password} onChange={event => setAuthForm({ ...authForm, password: event.target.value })} placeholder="パスワード" required/></label>{authMode === "register" && <div className="password-rules" aria-live="polite">{passwordRules.map(rule => <div className={rule.valid ? "rule-valid" : ""} key={rule.label}><span>{rule.valid ? "✓" : "○"}</span>{rule.label}</div>)}</div>}{authMode === "register" && <div className="avatar-picker"><div className="avatar-preview">{avatarPreview ? <img src={avatarPreview} alt="選択したアカウント写真"/> : "＋"}</div><label className="avatar-select">アカウント写真を選択<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={event => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setAuthError("写真は2MB以内の画像を選択してください。"); return; } const reader = new FileReader(); reader.onload = () => { const image = String(reader.result); setAvatarPreview(image); setAuthForm(current => ({ ...current, avatarData: image })); setAuthError(""); }; reader.readAsDataURL(file); }}/></label></div>}{authError && <div className="auth-error" role="alert">{authError}</div>}<button className="auth-submit" disabled={authSubmitting || (authMode === "register" && !passwordIsValid)}>{authMode === "login" ? "ログイン" : "新規登録"}</button>{authMode === "login" && <div className="recovery-links"><button type="button" onClick={() => { setRecoveryFlow("username"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>ユーザー名をお忘れですか？</button><button type="button" onClick={() => { setRecoveryFlow("password"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>パスワードをお忘れですか？</button></div>}</form></div></section></main>;
+  if (!auth) return <main className="auth-screen"><section className="auth-panel"><div className="auth-form-wrap"><h1 className="auth-title">ディズニーキャラクター図鑑</h1><div className="auth-tabs"><button className={authMode === "login" ? "active" : ""} onClick={() => changeAuthMode("login")}>ログイン</button><button className={authMode === "register" ? "active" : ""} onClick={() => changeAuthMode("register")}>新規登録</button></div><form key={authMode} className="auth-form" autoComplete="off" onSubmit={submitAuth}><label>ユーザー名<input name={authMode === "login" ? "login_username" : "register_username"} autoComplete={authMode === "login" ? "off" : "username"} minLength={3} maxLength={50} value={authForm.username} onChange={event => setAuthForm({ ...authForm, username: event.target.value })} placeholder="ユーザー名" required/></label>{authMode === "register" && <label>メールアドレス<input type="email" name="email" autoComplete="email" value={authForm.email} onChange={event => setAuthForm({ ...authForm, email: event.target.value })} placeholder="メールアドレス" required/></label>}<label>パスワード<input type="password" name={authMode === "login" ? "login_password" : "register_password"} autoComplete={authMode === "login" ? "off" : "new-password"} data-lpignore={authMode === "login" ? "true" : undefined} data-1p-ignore={authMode === "login" ? "true" : undefined} data-bwignore={authMode === "login" ? "true" : undefined} minLength={authMode === "register" ? 8 : undefined} value={authForm.password} onChange={event => setAuthForm({ ...authForm, password: event.target.value })} placeholder="パスワード" required/></label>{authMode === "register" && <div className="password-rules" aria-live="polite">{passwordRules.map(rule => <div className={rule.valid ? "rule-valid" : ""} key={rule.label}><span>{rule.valid ? "✓" : "○"}</span>{rule.label}</div>)}</div>}{authMode === "register" && <div className="avatar-picker"><div className="avatar-preview">{avatarPreview ? <img src={avatarPreview} alt="選択したアカウント写真"/> : "＋"}</div><label className="avatar-select">アカウント写真を選択<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={event => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setAuthError("写真は2MB以内の画像を選択してください。"); return; } const reader = new FileReader(); reader.onload = () => { const image = String(reader.result); setAvatarPreview(image); setAuthForm(current => ({ ...current, avatarData: image })); setAuthError(""); }; reader.readAsDataURL(file); }}/></label></div>}{authError && <div className="auth-error" role="alert">{authError}</div>}<button className="auth-submit" disabled={authSubmitting || (authMode === "register" && !passwordIsValid)}>{authMode === "login" ? "ログイン" : "新規登録"}</button>{authMode === "login" && <div className="recovery-links"><button type="button" onClick={() => { setRecoveryFlow("username"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>ユーザー名をお忘れですか？</button><button type="button" onClick={() => { setRecoveryFlow("password"); setRecoveryIdentifier(""); setRecoveryError(""); setRecoveryMessage(""); }}>パスワードをお忘れですか？</button></div>}</form></div></section></main>;
 
   return <div className="app-shell">
     <aside className="sidebar">

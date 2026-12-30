@@ -29,7 +29,7 @@ export const curatedFilms = [
   { source: "Frozen II", title: "アナと雪の女王2", characters: [["Anna", "アナ"], ["Elsa", "エルサ"], ["Olaf", "オラフ"], ["Kristoff", "クリストフ"], ["Sven", "スヴェン"], ["Bruni", "ブルーニ"], ["The Nokk", "ノック"]] },
   { source: "Turning Red", title: "私ときどきレッサーパンダ", characters: [["Meilin Lee", "メイリン・リー"], ["Miriam Mendelsohn", "ミリアム"], ["Priya Mangal", "プリヤ"], ["Abby Park", "アビー"], ["Jin Lee", "ジン"], ["Ming Lee", "ミン"]] },
   { source: "Luca", title: "あの夏のルカ", characters: [["Luca Paguro", "ルカ・パグーロ"], ["Alberto Scorfano", "アルベルト・スコルファノ"], ["Giulia Marcovaldo", "ジュリア・マルコヴァルド"], ["Massimo Marcovaldo", "マッシモ"]] },
-  { source: "Soul", title: "ソウルフル・ワールド", characters: [["Joe Gardner", "ジョー・ガードナー"], ["22", "22番"], ["Moonwind", "ムーンウィンド"]] },
+  { source: "Soul", title: "ソウルフル・ワールド", characters: [["Joe Gardner", "ジョー・ガードナー"], ["22", "22番"], ["Moonwind", "ムーンウィンド"], ["Terry", "テリー"], ["Jerry", "ジェリー（カウンセラー）"], ["Dorothea Williams", "ドロシア・ウィリアムス"], ["Libba Gardner", "リバ・ガードナー"], ["Dez", "デズ"], ["Curly", "カーリー"], ["Connie", "コニー"], ["Melba", "メルバ"], ["Paul", "ポール"], ["Lulu", "ルル"], ["Doctor", "医師"], ["Street Musician", "ストリートミュージシャン"]] },
   { source: "Elemental", title: "マイ・エレメント", characters: [["Ember Lumen", "エンバー・ルーメン"], ["Wade Ripple", "ウェイド・リップル"], ["Clod", "クロッド"], ["Gale Cumulus", "ゲイル"]] },
   // Pixar catalog entries below follow the Japanese names shown on Disney's official Pixar page.
   { source: "Luca", title: "あの夏のルカ", characters: [["Luca Paguro", "ルカ"], ["Alberto Scorfano", "アルベルト"], ["Giulia Marcovaldo", "ジュリア"], ["Massimo Marcovaldo", "マッシモ"], ["Machiavelli", "マキャベリ"], ["Ercole Visconti", "エルコレ"], ["Daniela Paguro", "ダニエラ"], ["Lorenzo Paguro", "ロレンツォ"], ["Ciccio", "チッチョ"], ["Guido", "グイド"]] },
