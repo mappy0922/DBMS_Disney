@@ -116,8 +116,59 @@ import soulPaulImage from "../poru.webp";
 import soulMoonwindImage from "../moonwind.jpg";
 import soulMelbaImage from "../meruba.png";
 import soulDoctorImage from "../isi.png";
+import toyLotsoImage from "../12461_12515_12521_thumb_12525_12483_12484_12457_2e4d5e94.jpeg";
+import toyArmyMenImage from "../12461_12515_12521_thumb_12463_12441_12522_12540_12531_1_ba57ff2c.jpeg";
+import toyBullseyeImage from "../12461_12515_12521_thumb_12501_12441_12523_12473_12441_1_d5d30fc1.jpeg";
+import toyHammImage from "../12461_12515_12521_thumb_12495_12512_f6662f9f.jpeg";
+import toyRexImage from "../12461_12515_12521_thumb_12524_12483_12463_12473_7f878088.jpeg";
+import toyAlienImage from "../12461_12515_12521_thumb_12456_12452_12522_12450_12531_183a21bd.jpeg";
+import toyJessieImage from "../12461_12515_12521_thumb_12471_12441_12455_12471_12540_639fc376.jpeg";
+import toyDukeCaboomImage from "../12461_12515_12521_thumb_12486_12441_12517_12540_12463_1_ce1da6af.jpeg";
+import toyGabbyImage from "../12461_12515_12521_thumb_12461_12441_12515_12498_12441_1_a2ab63de.jpeg";
+import toyGiggleImage from "../12461_12515_12521_thumb_12461_12441_12463_12441_12523_1_fbe5b53a.jpeg";
+import toyForkyImage from "../12461_12515_12521_thumb_12501_12457_12540_12461_12540_4fd57997.jpeg";
+import toyBuzzImage from "../12461_12515_12521_thumb_12495_12441_12473_12441_12539_1_08f8b630.jpeg";
+import toyBoPeepImage from "../12461_12515_12521_thumb_12507_12441_12540_12539_12498_1_b2839ff5.jpeg";
+import toyWoodyImage from "../12461_12515_12521_thumb_12454_12483_12486_12441_12451_69c8f433.jpeg";
+import toyFiveBlazeImage from "../thumb_toy5_chara_blaze_af9e3d44.jpeg";
+import toyFiveSnappyImage from "../thumb_toy5_chara_snappy_b44bdde7.jpeg";
+import toyFiveAtlasImage from "../thumb_toy5_chara_atlas_01-1_08d19efd.jpeg";
+import toyFiveSmartyPantsImage from "../thumb_toy5_chara_smartypants_958cca55.jpeg";
+import toyFiveLilyPadImage from "../thumb_toy5_chara_lilypad_f8b9b862.jpeg";
+import toyFiveBonnieImage from "../thumb_toy5_chara_bonnie_395a32de.jpeg";
+import toyAndyImage from "../andi.jpg";
+import toySlinkyDogImage from "../surinki.jpg";
+import toyDuckyImage from "../dakki.png";
+import toyBunnyImage from "../bani.png";
+import toyMrPotatoHeadImage from "../mr_poteto.jpg";
+import toyMrsPotatoHeadImage from "../ms_poteto.jpg";
 
 const characterImages = {
+  "ロッツォ": toyLotsoImage,
+  "グリーンアーミーメン": toyArmyMenImage,
+  "ブルズアイ": toyBullseyeImage,
+  "ハム": toyHammImage,
+  "レックス": toyRexImage,
+  "エイリアン": toyAlienImage,
+  "ジェシー": toyJessieImage,
+  "デューク・カブーン": toyDukeCaboomImage,
+  "ギャビー・ギャビー": toyGabbyImage,
+  "ギグル・マクディンプルズ": toyGiggleImage,
+  "フォーキー": toyForkyImage,
+  "バズ・ライトイヤー": toyBuzzImage,
+  "ボー・ピープ": toyBoPeepImage,
+  "ウッディ": toyWoodyImage,
+  "スナッピー": toyFiveSnappyImage,
+  "アトラス": toyFiveAtlasImage,
+  "スマーティー・パンツ": toyFiveSmartyPantsImage,
+  "リリーパッド": toyFiveLilyPadImage,
+  "ボニー": toyFiveBonnieImage,
+  "アンディ": toyAndyImage,
+  "スリンキー・ドッグ": toySlinkyDogImage,
+  "ダッキー": toyDuckyImage,
+  "バニー": toyBunnyImage,
+  "ミスター・ポテトヘッド": toyMrPotatoHeadImage,
+  "ミセス・ポテトヘッド": toyMrsPotatoHeadImage,
   "ビンボン": bingBongImage,
   "ヨロコビ": joyImage,
   "ムカムカ": disgustImage,
@@ -331,11 +382,14 @@ function App() {
   const saveSceneVotes = persist("sceneVotes", setSceneVotes);
   const normalizeCharacter = (row, index = 0) => {
     const sample = initialCharacters.find(item => item.name === row.name);
+    const isToyStoryFiveBlaze = row.name === "ブレイズ" && row.works?.some(work => work === "トイ・ストーリー５" || work === "Toy Story 5");
     return {
       id: row.character_id,
       displayNumber: index + 1,
       name: row.name,
-      image: row.name === "グイド" && row.works?.includes("カーズ")
+      image: isToyStoryFiveBlaze
+        ? toyFiveBlazeImage
+        : row.name === "グイド" && row.works?.includes("カーズ")
         ? carsGuidoImage
         : characterImages[row.name] || sample?.image || null,
       description: row.description || "",
