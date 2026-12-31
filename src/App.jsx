@@ -150,6 +150,38 @@ import lightyearSoxImage from "../12461_12515_12521_thumb_12496_12474_12539_1252
 import lightyearBurnsideImage from "../bansaido.jpg";
 import lightyearIvanImage from "../ivan.jpg";
 import lightyearZurgImage from "../zagu.png";
+import nemoImage from "../nemo_fc_finding-nemo_t_9c043da7.jpeg";
+import marlinImage from "../marlin_fc_finding-nemo_t_b178ffce.jpeg";
+import doryNemoImage from "../dory_fc_finding-nemo_t_113f5503.jpeg";
+import crushNemoImage from "../crush_fc_finding-nemo_t_1a0ac0e5.jpeg";
+import squirtNemoImage from "../squirt_fc_finding-nemo_t_fef05f7f.jpeg";
+import bruceNemoImage from "../bruce_fc_finding-nemo_t_584d3894.jpeg";
+import anchorNemoImage from "../anchor_fc_finding-nemo_t_7a0678b1.jpeg";
+import chumNemoImage from "../chum_fc_finding-nemo_t_cbcea82c.jpeg";
+import nigelNemoImage from "../nigel_fc_finding-nemo_t_0d03cc37.jpeg";
+import bloatNemoImage from "../bloat_fc_finding-nemo_t_d967971e.jpeg";
+import bubblesNemoImage from "../bubbles_fc_finding-nemo_t_9014efc4.jpeg";
+import gillNemoImage from "../gill_fc_finding-nemo_t_989fe1c7.jpeg";
+import debNemoImage from "../deb_fc_finding-nemo_t_671d7e83.jpeg";
+import gurgleNemoImage from "../gurgle_fc_finding-nemo_t_9a685800.jpeg";
+import jacquesNemoImage from "../jacque_fc_finding-nemo_t_28536299.jpeg";
+import peachNemoImage from "../peach_fc_finding-nemo_t_0a79ac41.jpeg";
+import pearlNemoImage from "../pearl_fc_finding-nemo_t_b27f7476.jpeg";
+import sheldonNemoImage from "../sheldon_fc_finding-nemo_t_9ba66849.jpeg";
+import tadNemoImage from "../tad_fc_finding-nemo_t_14247167.jpeg";
+import ottersDoryImage from "../12501_12449_12452_12531_12487_12451_12531_12464_12539_1_7f3bfd6c.jpeg";
+import beckyDoryImage from "../12501_12449_12452_12531_12487_12451_12531_12464_12539_1_97dfd119.jpeg";
+import rayDoryImage from "../12501_12449_12452_12531_12487_12451_12531_12464_12539_1_2e392e3b.jpeg";
+import baileyDoryImage from "../12501_12449_12452_12531_12487_12451_12531_12464_12539_1_3f707732.jpeg";
+import destinyDoryImage from "../12501_12449_12452_12531_12487_12451_12531_12464_12539_1_a8683315.jpeg";
+import hankDoryImage from "../12501_12449_12452_12531_12487_12451_12531_12464_12539_1_eefff995.jpeg";
+import flukeDoryImage from "../fruku.png";
+import rudderDoryImage from "../rada.png";
+import coralNemoImage from "../koraru.jpg";
+import ternNemoImage from "../ajisasi.jpg";
+import swordfishNemoImage from "../mekajiki.jpg";
+import motherFishNemoImage from "../mother.jpg";
+import babyDoryImage from "../babydori.jpg";
 import toyAndyImage from "../andi.jpg";
 import toySlinkyDogImage from "../surinki.jpg";
 import toyDuckyImage from "../dakki.png";
@@ -158,6 +190,39 @@ import toyMrPotatoHeadImage from "../mr_poteto.jpg";
 import toyMrsPotatoHeadImage from "../ms_poteto.jpg";
 
 const characterImages = {
+  "フルーク": flukeDoryImage,
+  "ラダー": rudderDoryImage,
+  "コーラル": coralNemoImage,
+  "アジサシ": ternNemoImage,
+  "メカジキ": swordfishNemoImage,
+  "大口魚の母": motherFishNemoImage,
+  "ベビー・ドリー": babyDoryImage,
+  "ラッコたち": ottersDoryImage,
+  "ベッキー": beckyDoryImage,
+  "エイ先生": rayDoryImage,
+  "ベイリー": baileyDoryImage,
+  "デスティニー": destinyDoryImage,
+  "ハンク": hankDoryImage,
+  "ニモ": nemoImage,
+  "マーリン": marlinImage,
+  "ドリー": doryNemoImage,
+  "クラッシュ": crushNemoImage,
+  "スクワート": squirtNemoImage,
+  "ブルース": bruceNemoImage,
+  "アンカー": anchorNemoImage,
+  "チャム": chumNemoImage,
+  "ナイジェル": nigelNemoImage,
+  "ブロート": bloatNemoImage,
+  "バブルス": bubblesNemoImage,
+  "ギル": gillNemoImage,
+  "デブ": debNemoImage,
+  "デブ＆フロー": debNemoImage,
+  "ガーグル": gurgleNemoImage,
+  "ジャック": jacquesNemoImage,
+  "ピーチ": peachNemoImage,
+  "パール": pearlNemoImage,
+  "シェルドン": sheldonNemoImage,
+  "タッド": tadNemoImage,
   "アリーシャ・ホーソーン": lightyearAlishaImage,
   "バーンサイド司令官": lightyearBurnsideImage,
   "アイヴァン": lightyearIvanImage,

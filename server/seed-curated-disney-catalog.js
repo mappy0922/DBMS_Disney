@@ -44,6 +44,29 @@ try {
   await pool.query("ALTER TABLE works ADD COLUMN IF NOT EXISTS title_ja VARCHAR(200)");
   await pool.query("BEGIN");
 
+  await pool.query(
+    "DELETE FROM characters WHERE name = $1 AND name_ja = $2",
+    ["\u30d5\u30eb\u30fc\u30af", "\u30d5\u30eb\u30fc\u30af\u3068\u30e9\u30c0\u30fc"]
+  );
+  await pool.query(
+    "DELETE FROM characters WHERE name = $1 AND name_ja = $2",
+    ["Flo (Finding Nemo)", "\u30d5\u30ed\u30fc\uff08\u30d5\u30a1\u30a4\u30f3\u30c7\u30a3\u30f3\u30b0\u30fb\u30cb\u30e2\uff09"]
+  );
+  await pool.query(
+    "DELETE FROM characters WHERE name = $1 AND name_ja = $2",
+    ["Dolphin", "\u30a4\u30eb\u30ab"]
+  );
+  for (const [sourceName, japaneseName] of [
+    ["Lobster", "\u30ed\u30d6\u30b9\u30bf\u30fc"],
+    ["Little Fish", "\u5c0f\u3055\u306a\u9b5a"],
+    ["Big Fish", "\u5927\u304d\u306a\u9b5a"],
+  ]) {
+    await pool.query(
+      "DELETE FROM characters WHERE name = $1 AND name_ja = $2",
+      [sourceName, japaneseName]
+    );
+  }
+
   for (const film of [...curatedFilms, ...officialDisneyFilms]) {
     const workResult = await pool.query(
       `WITH existing AS (
