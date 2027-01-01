@@ -251,4 +251,26 @@ export const curatedCharacterVoices = [
   { character: "ハロルド", work: "マイ・エレメント", actor: "高木渉", language: "日本語" },
   { character: "アラン", work: "マイ・エレメント", actor: "間宮康弘", language: "日本語" },
   { character: "レイク", work: "マイ・エレメント", actor: "濱口綾乃", language: "日本語" },
+  // Japanese dubbing credits for Brave, sourced from Animate Times.
+  {"character":"メリダ","work":"メリダとおそろしの森","actor":"大島優子","language":"日本語"},
+  {"character":"ファーガス（王）","work":"メリダとおそろしの森","actor":"山路和弘","language":"日本語"},
+  {"character":"エリノア（王妃）","work":"メリダとおそろしの森","actor":"塩田朋子","language":"日本語"},
+  {"character":"おばあさん","work":"メリダとおそろしの森","actor":"木村有里","language":"日本語"},
+  {"character":"ディンウォール卿","work":"メリダとおそろしの森","actor":"内田直哉","language":"日本語"},
+  {"character":"マクガフィン卿","work":"メリダとおそろしの森","actor":"天田益男","language":"日本語"},
+  {"character":"マッキントッシュ卿","work":"メリダとおそろしの森","actor":"郷田ほづみ","language":"日本語"},
+  {"character":"ハリス/ヒューバート/ヘイミッシュ","work":"メリダとおそろしの森","actor":"阿久津秀寿","language":"日本語"},
+  // Japanese dubbing credits for Monsters, Inc., sourced from Animate Times.
+  {"character":"ジェームズ・P・サリバン（サリー）","work":"モンスターズ・インク","actor":"石塚英彦","language":"日本語"},
+  {"character":"マイク・ワゾウスキ","work":"モンスターズ・インク","actor":"田中裕二","language":"日本語"},
+  {"character":"ブー","work":"モンスターズ・インク","actor":"井上愛理","language":"日本語"},
+  {"character":"ランドール・ボッグス","work":"モンスターズ・インク","actor":"青山穣","language":"日本語"},
+  {"character":"ウォーターヌース","work":"モンスターズ・インク","actor":"大平透","language":"日本語"},
+  {"character":"セリア","work":"モンスターズ・インク","actor":"高乃麗","language":"日本語"},
+  {"character":"ロズ","work":"モンスターズ・インク","actor":"磯辺万沙子","language":"日本語"},
+  {"character":"イエティ","work":"モンスターズ・インク","actor":"立木文彦","language":"日本語"},
+  {"character":"ファンガス","work":"モンスターズ・インク","actor":"牛山茂","language":"日本語"},
+  // Separate Japanese voice credits for Smitty and Needleman.
+  {"character":"スミティ","work":"モンスターズ・インク","actor":"チョー（長島雄一）","language":"日本語"},
+  {"character":"ニードルマン","work":"モンスターズ・インク","actor":"亀山助清","language":"日本語"},
 ];

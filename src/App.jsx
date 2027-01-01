@@ -210,6 +210,26 @@ import alanElementImage from "../aran.jpg";
 import haroldImage from "../harorudo.jpg";
 import brookImage from "../burukku.jpg";
 import lakeImage from "../reiku.jpg";
+import meridaImage from "../merida_fc_brave_t_1bc0efcf.jpeg";
+import angusBraveImage from "../angus_fc_brave_t_b47fbe28.jpeg";
+import fergusImage from "../fergus_fc_brave_t_2e44d4a1.jpeg";
+import elinorImage from "../elinor_fc_brave_t_0afd743d.jpeg";
+import grandmotherBraveImage from "../grandmother.jpg";
+import dinwallBraveImage from "../dhinwhoru.jpg";
+import macguffinBraveImage from "../makugafin.jpg";
+import mcintoshBraveImage from "../makkintossyu.jpg";
+import braveTripletsImage from "../harris-hubert-hamish_fc_brave_t_834f0f49.jpeg";
+import sulleyMonstersImage from "../sullivan_fc_monsters-inc_t_d5c95871.jpeg";
+import mikeMonstersImage from "../mike_fc_monsters-inc_t_5bd3f8f7.jpeg";
+import booMonstersImage from "../boo_fc_monsters-inc_t_cefce581.jpeg";
+import randallMonstersImage from "../randall_fc_monsters-inc_t_aa4b3453.jpeg";
+import celiaMonstersImage from "../celia_fc_monsters-inc_t_b15049ed.jpeg";
+import rozMonstersImage from "../roz_fc_monsters-inc_t_a6d4c5ad.jpeg";
+import yetiMonstersImage from "../yeti_fc_monsters-inc_t_9b65319d.jpeg";
+import waternooseMonstersImage from "../waternoosu.jpg";
+import smittyMonstersImage from "../sumithi.png";
+import needlemanMonstersImage from "../nidoruman.png";
+import fungusMonstersImage from "../fangasu.png";
 
 const characterImages = {
   "フルーク": flukeDoryImage,
@@ -359,6 +379,27 @@ const characterImages = {
   "ハロルド": haroldImage,
   "ブルック": brookImage,
   "レイク": lakeImage,
+  "メリダ": meridaImage,
+  "アンガス": angusBraveImage,
+  "ファーガス（王）": fergusImage,
+  "エリノア（王妃）": elinorImage,
+  "おばあさん": grandmotherBraveImage,
+  "ディンウォール卿": dinwallBraveImage,
+  "マクガフィン卿": macguffinBraveImage,
+  "マッキントッシュ卿": mcintoshBraveImage,
+  "ハリス/ヒューバート/ヘイミッシュ": braveTripletsImage,
+  "ジェームズ・P・サリバン（サリー）": sulleyMonstersImage,
+  "マイク・ワゾウスキ": mikeMonstersImage,
+  "ブー": booMonstersImage,
+  "ランドール": randallMonstersImage,
+  "ランドール・ボッグス": randallMonstersImage,
+  "セリア": celiaMonstersImage,
+  "ロズ": rozMonstersImage,
+  "イエティ": yetiMonstersImage,
+  "ウォーターヌース": waternooseMonstersImage,
+  "スミティ": smittyMonstersImage,
+  "ニードルマン": needlemanMonstersImage,
+  "ファンガス": fungusMonstersImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,
   "ジェリー（カウンセラー）": soulCounselorsImage,
