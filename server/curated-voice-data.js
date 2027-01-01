@@ -314,4 +314,13 @@ export const curatedCharacterVoices = [
   // Separate Plaza Mariachi and Gustavo voice credits.
   {"character":"広場のマリアッチ","work":"リメンバー・ミー","actor":"坂口候一","language":"日本語"},
   {"character":"グスタヴォ","work":"リメンバー・ミー","actor":"坂口候一","language":"日本語"},
+  // Japanese dubbing credits for Ratatouille, sourced from Animate Times.
+  {"character":"レミー","work":"レミーのおいしいレストラン","actor":"岸尾だいすけ","language":"日本語"},
+  {"character":"アルフレッド・リングイニ","work":"レミーのおいしいレストラン","actor":"佐藤隆太","language":"日本語"},
+  {"character":"コレット","work":"レミーのおいしいレストラン","actor":"甲斐田裕子","language":"日本語"},
+  {"character":"アントン・イーゴ","work":"レミーのおいしいレストラン","actor":"家弓家正","language":"日本語"},
+  {"character":"スキナー","work":"レミーのおいしいレストラン","actor":"浦山迅","language":"日本語"},
+  {"character":"エミール","work":"レミーのおいしいレストラン","actor":"茶風林","language":"日本語"},
+  {"character":"オーグスト・グストー","work":"レミーのおいしいレストラン","actor":"有川博","language":"日本語"},
+  {"character":"ジャンゴ","work":"レミーのおいしいレストラン","actor":"麦人","language":"日本語"},
 ];

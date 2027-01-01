@@ -253,6 +253,14 @@ import pepitaCocoImage from "../pepita.jpg";
 import plazaMariachiCocoImage from "../mariatti.jpg";
 import gustavoCocoImage from "../gustavo.jpg";
 import clerkCocoImage from "../jimukan.jpg";
+import remyRatatouilleImage from "../remy_fc_ratatouille_t_2a45cf9a.jpeg";
+import linguiniRatatouilleImage from "../linguini_fc_ratatouille_t_3e6460dd.jpeg";
+import coletteRatatouilleImage from "../colette_fc_ratatouille_t_f29cfca5.jpeg";
+import emileRatatouilleImage from "../emile_fc_ratatouille_t_f94799b7.jpeg";
+import skinnerRatatouilleImage from "../skinner_fc_ratatouille_t_37b2319e.jpeg";
+import gusteauRatatouilleImage from "../gusteau_fc_ratatouille_t_f599be2b.jpeg";
+import egoRatatouilleImage from "../ego_fc_ratatouille_t_e6d0c33d.jpeg";
+import djangoRatatouilleImage from "../janngo.jpg";
 
 const characterImages = {
   "フルーク": flukeDoryImage,
@@ -449,6 +457,15 @@ const characterImages = {
   "広場のマリアッチ": plazaMariachiCocoImage,
   "グスタヴォ": gustavoCocoImage,
   "事務官": clerkCocoImage,
+  "レミー": remyRatatouilleImage,
+  "リングイニ": linguiniRatatouilleImage,
+  "アルフレッド・リングイニ": linguiniRatatouilleImage,
+  "コレット": coletteRatatouilleImage,
+  "エミール": emileRatatouilleImage,
+  "スキナー": skinnerRatatouilleImage,
+  "オーグスト・グストー": gusteauRatatouilleImage,
+  "アントン・イーゴ": egoRatatouilleImage,
+  "ジャンゴ": djangoRatatouilleImage,
   "エレナ（おばあちゃん）": cocoAbuelitaImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,
