@@ -230,6 +230,14 @@ import waternooseMonstersImage from "../waternoosu.jpg";
 import smittyMonstersImage from "../sumithi.png";
 import needlemanMonstersImage from "../nidoruman.png";
 import fungusMonstersImage from "../fangasu.png";
+import squishyMonstersUniversityImage from "../squishy_fc_monsters-university_t_bc18008f.jpeg";
+import donMonstersUniversityImage from "../don_fc_monsters-university_t_8265d76a.jpeg";
+import terriTerryMonstersUniversityImage from "../terri-and-terry_fc_monsters-university_t_45f2fa16.jpeg";
+import artMonstersUniversityImage from "../art_fc_monsters-university_t_693e0b07.jpeg";
+import squibblesMonstersUniversityImage from "../mrs-squibbles_fc_monsters-university_t_fd2f7e1d.jpeg";
+import hardscrabbleMonstersUniversityImage from "../hardscrabble_fc_monsters-university_t_7e955524.jpeg";
+import gravesMonstersUniversityImage from "../gurebusu.jpg";
+import johnnyMonstersUniversityImage from "../joni.jpg";
 
 const characterImages = {
   "フルーク": flukeDoryImage,
@@ -400,6 +408,14 @@ const characterImages = {
   "スミティ": smittyMonstersImage,
   "ニードルマン": needlemanMonstersImage,
   "ファンガス": fungusMonstersImage,
+  "スクイシー": squishyMonstersUniversityImage,
+  "ドン": donMonstersUniversityImage,
+  "テリ＆テリー・ペリー": terriTerryMonstersUniversityImage,
+  "アート": artMonstersUniversityImage,
+  "シェリー・スクイブルズ": squibblesMonstersUniversityImage,
+  "ハードスクラブル学長": hardscrabbleMonstersUniversityImage,
+  "グレーブズ先生": gravesMonstersUniversityImage,
+  "ジョニー・ワーシントン": johnnyMonstersUniversityImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,
   "ジェリー（カウンセラー）": soulCounselorsImage,

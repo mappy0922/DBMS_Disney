@@ -273,4 +273,17 @@ export const curatedCharacterVoices = [
   // Separate Japanese voice credits for Smitty and Needleman.
   {"character":"スミティ","work":"モンスターズ・インク","actor":"チョー（長島雄一）","language":"日本語"},
   {"character":"ニードルマン","work":"モンスターズ・インク","actor":"亀山助清","language":"日本語"},
+  // Japanese dubbing credits for Monsters University, sourced from Animate Times.
+  {"character":"マイク・ワゾウスキ","work":"モンスターズ・ユニバーシティ","actor":"田中裕二","language":"日本語"},
+  {"character":"ジェームズ・P・サリバン（サリー）","work":"モンスターズ・ユニバーシティ","actor":"石塚英彦","language":"日本語"},
+  {"character":"グレーブズ先生","work":"モンスターズ・ユニバーシティ","actor":"柳原可奈子","language":"日本語"},
+  {"character":"ランドール・ボッグス","work":"モンスターズ・ユニバーシティ","actor":"青山穣","language":"日本語"},
+  {"character":"ハードスクラブル学長","work":"モンスターズ・ユニバーシティ","actor":"一柳みる","language":"日本語"},
+  {"character":"スクイシー","work":"モンスターズ・ユニバーシティ","actor":"嶋田翔平","language":"日本語"},
+  {"character":"ドン","work":"モンスターズ・ユニバーシティ","actor":"宝亀克寿","language":"日本語"},
+  {"character":"テリ＆テリー・ペリー","work":"モンスターズ・ユニバーシティ","actor":"佐藤せつじ","language":"日本語"},
+  {"character":"テリ＆テリー・ペリー","work":"モンスターズ・ユニバーシティ","actor":"花輪英司","language":"日本語"},
+  {"character":"アート","work":"モンスターズ・ユニバーシティ","actor":"姫野惠二","language":"日本語"},
+  {"character":"ジョニー・ワーシントン","work":"モンスターズ・ユニバーシティ","actor":"東地宏樹","language":"日本語"},
+  {"character":"シェリー・スクイブルズ","work":"モンスターズ・ユニバーシティ","actor":"堀越真己","language":"日本語"},
 ];
