@@ -323,4 +323,19 @@ export const curatedCharacterVoices = [
   {"character":"エミール","work":"レミーのおいしいレストラン","actor":"茶風林","language":"日本語"},
   {"character":"オーグスト・グストー","work":"レミーのおいしいレストラン","actor":"有川博","language":"日本語"},
   {"character":"ジャンゴ","work":"レミーのおいしいレストラン","actor":"麦人","language":"日本語"},
+  // Japanese dubbing credits for Hoppers, sourced from Animate Times.
+  // Japanese dubbing credits for Hoppers, sourced from Animate Times.
+  {"character":"エレン","work":"私がビーバーになる時","actor":"かなで","language":"日本語"},
+  {"character":"キング・ジョージ","work":"私がビーバーになる時","actor":"小手伸也","language":"日本語"},
+  {"character":"ジェリー市長","work":"私がビーバーになる時","actor":"渡部篤郎","language":"日本語"},
+  {"character":"ダイアン","work":"私がビーバーになる時","actor":"森公美子","language":"日本語"},
+  {"character":"トム","work":"私がビーバーになる時","actor":"宮野真守","language":"日本語","sourceCharacter":"Tom (Hoppers)"},
+  {"character":"メイベル","work":"私がビーバーになる時","actor":"芳根京子","language":"日本語"},
+  {"character":"ローフ","work":"私がビーバーになる時","actor":"宮田俊哉","language":"日本語"},
+  {"character":"魚の女王","work":"私がビーバーになる時","actor":"緒方恵美","language":"日本語"},
+  {"character":"虫の王子","work":"私がビーバーになる時","actor":"大谷育江","language":"日本語"},
+  {"character":"虫の女王","work":"私がビーバーになる時","actor":"大地真央","language":"日本語"},
+  {"character":"鳥の王","work":"私がビーバーになる時","actor":"江口拓也","language":"日本語"},
+  {"character":"両生類の王","work":"私がビーバーになる時","actor":"杉田智和","language":"日本語"},
+  {"character":"爬虫類の女王たち","work":"私がビーバーになる時","actor":"NICO（平成フラミンゴ）","language":"日本語"},
 ];

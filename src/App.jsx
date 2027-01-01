@@ -261,6 +261,19 @@ import skinnerRatatouilleImage from "../skinner_fc_ratatouille_t_37b2319e.jpeg";
 import gusteauRatatouilleImage from "../gusteau_fc_ratatouille_t_f599be2b.jpeg";
 import egoRatatouilleImage from "../ego_fc_ratatouille_t_e6d0c33d.jpeg";
 import djangoRatatouilleImage from "../janngo.jpg";
+import mabelBeaverImage from "../thumb_beaver_chara_mabel_01_46b94ef1.jpeg";
+import kingGeorgeBeaverImage from "../thumb_beaver_chara_king-george_01_9484f334.jpeg";
+import loafBeaverImage from "../thumb_beaver_chara_loaf_01_0499c827.jpeg";
+import jerryBeaverImage from "../thumb_beaver_chara_jerry_3f309554.jpeg";
+import ellenBeaverImage from "../thumb_beaver_chara_ellen_388d56d9.jpeg";
+import tomBeaverImage from "../thumb_beaver_chara_tom_35a2e3c9.jpeg";
+import insectQueenBeaverImage from "../thumb_beaver_chara_insect-queen_5b70ab9c.jpeg";
+import dianeBeaverImage from "../thumb_beaver_chara_diane_65aeb537.jpeg";
+import birdKingBeaverImage from "../thumb_beaver_chara_bird-king_528d094a.jpeg";
+import fishQueenBeaverImage from "../thumb_beaver_chara_fish-queen_bbce4105.jpeg";
+import reptileQueensBeaverImage from "../thumb_beaver_chara_reptile-queens_781cc2ff.jpeg";
+import amphibianKingBeaverImage from "../thumb_beaver_chara_amphibian-king_7545e48e.jpeg";
+import insectPrinceBeaverImage from "../thumb_beaver_chara_insect-prince_d25d2a87.jpeg";
 
 const characterImages = {
   "フルーク": flukeDoryImage,
@@ -365,7 +378,6 @@ const characterImages = {
   "エリー（子供時代）": youngEllieImage,
   "カール（少年時代）": youngCarlImage,
   "ガンマ": gammaImage,
-  "トム": tomImage,
   "ベータ": betaImage,
   "ライトニング・マックィーン": mcqueenImage,
   "メーター": materImage,
@@ -466,6 +478,18 @@ const characterImages = {
   "オーグスト・グストー": gusteauRatatouilleImage,
   "アントン・イーゴ": egoRatatouilleImage,
   "ジャンゴ": djangoRatatouilleImage,
+  "メイベル": mabelBeaverImage,
+  "キング・ジョージ": kingGeorgeBeaverImage,
+  "ローフ": loafBeaverImage,
+  "ジェリー市長": jerryBeaverImage,
+  "エレン": ellenBeaverImage,
+  "虫の女王": insectQueenBeaverImage,
+  "ダイアン": dianeBeaverImage,
+  "鳥の王": birdKingBeaverImage,
+  "魚の女王": fishQueenBeaverImage,
+  "爬虫類の女王たち": reptileQueensBeaverImage,
+  "両生類の王": amphibianKingBeaverImage,
+  "虫の王子": insectPrinceBeaverImage,
   "エレナ（おばあちゃん）": cocoAbuelitaImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,
@@ -644,6 +668,8 @@ function App() {
     const sample = initialCharacters.find(item => item.name === row.name);
     const isToyStoryFiveBlaze = row.name === "ブレイズ" && row.works?.some(work => work === "トイ・ストーリー５" || work === "Toy Story 5");
     const isLightyearMo = row.name === "モー" && row.works?.includes("バズ・ライトイヤー");
+    const isUpTom = row.name === "トム" && row.works?.includes("カールじいさんの空飛ぶ家");
+    const isBeaverTom = row.name === "トム" && row.works?.includes("私がビーバーになる時");
     return {
       id: row.character_id,
       displayNumber: index + 1,
@@ -652,6 +678,10 @@ function App() {
         ? lightyearMoImage
         : isToyStoryFiveBlaze
           ? toyFiveBlazeImage
+        : isUpTom
+          ? tomImage
+        : isBeaverTom
+          ? tomBeaverImage
         : row.name === "グイド" && row.works?.includes("カーズ")
         ? carsGuidoImage
         : characterImages[row.name] || sample?.image || null,
