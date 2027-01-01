@@ -36,6 +36,8 @@ const getCharacterDisplayName = (film, sourceName, japaneseName) => {
 const getCharacterSourceName = (film, sourceName) => {
   if (sourceName === "ブレイズ" && film.source === "ティンカー・ベル") return "Blaze (Tinker Bell)";
   if (sourceName === "ブレイズ" && film.source === "トイ・ストーリー５") return "Blaze (Toy Story 5)";
+  if (sourceName === "Tom" && film.source === "Up") return "Tom (Up)";
+  if (sourceName === "\u30c8\u30e0" && film.source === "\u79c1\u304c\u30d3\u30fc\u30d0\u30fc\u306b\u306a\u308b\u6642") return "Tom (Hoppers)";
   return sourceName;
 };
 
