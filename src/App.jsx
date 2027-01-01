@@ -277,6 +277,20 @@ import fourTownTurningRedImage from "../four-town_fc_turning-red_t_50cc602f.jpeg
 import tylerTurningRedImage from "../taira.jpg";
 import devonTurningRedImage from "../devon.jpg";
 import meiGrandmotherTurningRedImage from "../mei_grandmother.jpg";
+import manticoreOnwardImage from "../65298_20998_12398_65297_12398_39764_27861_65372_12510_1_dec5689e.jpeg";
+import blazeyOnwardImage from "../65298_20998_12398_65297_12398_39764_27861_65372_12502_1_e833173c.jpeg";
+import wildenOnwardImage from "../65298_20998_12398_65297_12398_39764_27861_65372_12454_1_09e60a6e.jpeg";
+import laurelOnwardImage from "../65298_20998_12398_65297_12398_39764_27861_65372_12525_1_a0a19070.jpeg";
+import barleyOnwardImage from "../65298_20998_12398_65297_12398_39764_27861_65372_12496_1_feb92aee.jpeg";
+import ianOnwardImage from "../65298_20998_12398_65297_12398_39764_27861_65372_12452_1_b2665000.jpeg";
+import averOnwardImage from "../averu.jpg";
+import guxtonOnwardImage from "../gakusuton.jpg";
+import grecklinOnwardImage from "../gurekkurin.jpg";
+import goreOnwardImage from "../goa.jpg";
+import coltOnwardImage from "../koruto.jpg";
+import specterOnwardImage from "../supekuta.jpg";
+import dewdropOnwardImage from "../dhudoroppu.jpg";
+import fenwickOnwardImage from "../fenwikku.jpg";
 import insectQueenBeaverImage from "../thumb_beaver_chara_insect-queen_5b70ab9c.jpeg";
 import dianeBeaverImage from "../thumb_beaver_chara_diane_65aeb537.jpeg";
 import birdKingBeaverImage from "../thumb_beaver_chara_bird-king_528d094a.jpeg";
@@ -512,6 +526,20 @@ const characterImages = {
   "タイラー": tylerTurningRedImage,
   "デヴォン": devonTurningRedImage,
   "メイのおばあちゃん": meiGrandmotherTurningRedImage,
+  "マンティコア": manticoreOnwardImage,
+  "ブレイジー": blazeyOnwardImage,
+  "ウィルデン・ライトフット": wildenOnwardImage,
+  "ローレル・ライトフット": laurelOnwardImage,
+  "バーリー・ライトフット": barleyOnwardImage,
+  "イアン・ライトフット": ianOnwardImage,
+  "アヴェル": averOnwardImage,
+  "ガクストン": guxtonOnwardImage,
+  "グレックリン": grecklinOnwardImage,
+  "ゴア": goreOnwardImage,
+  "コルト・ブロンコ": coltOnwardImage,
+  "スペクター": specterOnwardImage,
+  "デュードロップ": dewdropOnwardImage,
+  "フェンウィック": fenwickOnwardImage,
   "エレナ（おばあちゃん）": cocoAbuelitaImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,

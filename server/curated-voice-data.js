@@ -348,4 +348,18 @@ export const curatedCharacterVoices = [
   {"character":"メイのおばあちゃん","work":"私ときどきレッサーパンダ","actor":"定岡小百合","language":"日本語"},
   {"character":"タイラー","work":"私ときどきレッサーパンダ","actor":"木村皐誠","language":"日本語"},
   {"character":"デヴォン","work":"私ときどきレッサーパンダ","actor":"花江夏樹","language":"日本語"},
+  // Japanese dubbing credits for Onward, sourced from Animate Times.
+  {"character":"イアン・ライトフット","work":"２分の１の魔法","actor":"志尊淳","language":"日本語"},
+  {"character":"バーリー・ライトフット","work":"２分の１の魔法","actor":"城田優","language":"日本語"},
+  {"character":"ローレル・ライトフット","work":"２分の１の魔法","actor":"近藤春菜（ハリセンボン）","language":"日本語"},
+  {"character":"マンティコア","work":"２分の１の魔法","actor":"浦嶋りんこ","language":"日本語"},
+  {"character":"コルト・ブロンコ","work":"２分の１の魔法","actor":"村治学","language":"日本語"},
+  {"character":"ウィルデン・ライトフット","work":"２分の１の魔法","actor":"宗矢樹頼","language":"日本語"},
+  {"character":"スペクター","work":"２分の１の魔法","actor":"斉藤貴美子","language":"日本語"},
+  {"character":"ゴア","work":"２分の１の魔法","actor":"大井麻利衣","language":"日本語"},
+  {"character":"デュードロップ","work":"２分の１の魔法","actor":"林真里花","language":"日本語"},
+  {"character":"グレックリン","work":"２分の１の魔法","actor":"新谷真弓","language":"日本語"},
+  {"character":"ガクストン","work":"２分の１の魔法","actor":"丸山壮史","language":"日本語"},
+  {"character":"アヴェル","work":"２分の１の魔法","actor":"魚建","language":"日本語"},
+  {"character":"フェンウィック","work":"２分の１の魔法","actor":"立木文彦","language":"日本語"},
 ];
