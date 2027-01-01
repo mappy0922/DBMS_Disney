@@ -238,6 +238,21 @@ import squibblesMonstersUniversityImage from "../mrs-squibbles_fc_monsters-unive
 import hardscrabbleMonstersUniversityImage from "../hardscrabble_fc_monsters-university_t_7e955524.jpeg";
 import gravesMonstersUniversityImage from "../gurebusu.jpg";
 import johnnyMonstersUniversityImage from "../joni.jpg";
+import cocoMamaImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_ced408dc.jpeg";
+import cocoAbuelitaImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_73cecc74.jpeg";
+import cocoDanteImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_e0ec88c3.jpeg";
+import cocoImeldaImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_3ff31760.jpeg";
+import cocoErnestoImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_47e46015.jpeg";
+import cocoHectorImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_a64d0f71.jpeg";
+import cocoMiguelImage from "../12522_12513_12531_12496_12540_12539_12511_12540_65372_1_cbcd531f.jpeg";
+import oscarFelipeImage from "../osukaru＆feripe.jpg";
+import fatherCocoImage from "../father.jpg";
+import papaJulioImage from "../papafurio.jpg";
+import fridaCocoImage from "../furida.jpg";
+import pepitaCocoImage from "../pepita.jpg";
+import plazaMariachiCocoImage from "../mariatti.jpg";
+import gustavoCocoImage from "../gustavo.jpg";
+import clerkCocoImage from "../jimukan.jpg";
 
 const characterImages = {
   "フルーク": flukeDoryImage,
@@ -416,6 +431,25 @@ const characterImages = {
   "ハードスクラブル学長": hardscrabbleMonstersUniversityImage,
   "グレーブズ先生": gravesMonstersUniversityImage,
   "ジョニー・ワーシントン": johnnyMonstersUniversityImage,
+  "ミゲル": cocoMiguelImage,
+  "ミゲル・リヴェラ": cocoMiguelImage,
+  "ヘクター": cocoHectorImage,
+  "エルネスト・デラクルス": cocoErnestoImage,
+  "イメルダ（ひいひいおばあちゃん）": cocoImeldaImage,
+  "ママ・イメルダ": cocoImeldaImage,
+  "ダンテ": cocoDanteImage,
+  "ココ（ひいひいおばあちゃん）": cocoMamaImage,
+  "ココ（ひいおばあちゃん）": cocoMamaImage,
+  "ママ・ココ": cocoMamaImage,
+  "オスカル／フェリペ": oscarFelipeImage,
+  "お父さん": fatherCocoImage,
+  "パパ・フリオ": papaJulioImage,
+  "フリーダ・カーロ": fridaCocoImage,
+  "ペピータ": pepitaCocoImage,
+  "広場のマリアッチ": plazaMariachiCocoImage,
+  "グスタヴォ": gustavoCocoImage,
+  "事務官": clerkCocoImage,
+  "エレナ（おばあちゃん）": cocoAbuelitaImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,
   "ジェリー（カウンセラー）": soulCounselorsImage,
