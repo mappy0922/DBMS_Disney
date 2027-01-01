@@ -267,6 +267,16 @@ import loafBeaverImage from "../thumb_beaver_chara_loaf_01_0499c827.jpeg";
 import jerryBeaverImage from "../thumb_beaver_chara_jerry_3f309554.jpeg";
 import ellenBeaverImage from "../thumb_beaver_chara_ellen_388d56d9.jpeg";
 import tomBeaverImage from "../thumb_beaver_chara_tom_35a2e3c9.jpeg";
+import meilinTurningRedImage from "../meilin_fc_turning-red_t_0de8df2d.jpeg";
+import mingTurningRedImage from "../ming_fc_turning-red_t_7c9f3efa.jpeg";
+import miriamTurningRedImage from "../miriam_fc_turning-red_t_9cf791c6.jpeg";
+import priyaTurningRedImage from "../priya_fc_turning-red_t_32f553b5.jpeg";
+import abbyTurningRedImage from "../abby_fc_turning-red_t_c3f0f5d7.jpeg";
+import jinTurningRedImage from "../jin_fc_turning-red_t_188f3c74.jpeg";
+import fourTownTurningRedImage from "../four-town_fc_turning-red_t_50cc602f.jpeg";
+import tylerTurningRedImage from "../taira.jpg";
+import devonTurningRedImage from "../devon.jpg";
+import meiGrandmotherTurningRedImage from "../mei_grandmother.jpg";
 import insectQueenBeaverImage from "../thumb_beaver_chara_insect-queen_5b70ab9c.jpeg";
 import dianeBeaverImage from "../thumb_beaver_chara_diane_65aeb537.jpeg";
 import birdKingBeaverImage from "../thumb_beaver_chara_bird-king_528d094a.jpeg";
@@ -490,6 +500,18 @@ const characterImages = {
   "爬虫類の女王たち": reptileQueensBeaverImage,
   "両生類の王": amphibianKingBeaverImage,
   "虫の王子": insectPrinceBeaverImage,
+  "メイリン・リー": meilinTurningRedImage,
+  "メイ（メイリン）": meilinTurningRedImage,
+  "ミン": mingTurningRedImage,
+  "ミリアム": miriamTurningRedImage,
+  "プリヤ": priyaTurningRedImage,
+  "アビー": abbyTurningRedImage,
+  "ジン": jinTurningRedImage,
+  "４★TOWN": fourTownTurningRedImage,
+  "4*Town": fourTownTurningRedImage,
+  "タイラー": tylerTurningRedImage,
+  "デヴォン": devonTurningRedImage,
+  "メイのおばあちゃん": meiGrandmotherTurningRedImage,
   "エレナ（おばあちゃん）": cocoAbuelitaImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,

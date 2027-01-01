@@ -338,4 +338,14 @@ export const curatedCharacterVoices = [
   {"character":"鳥の王","work":"私がビーバーになる時","actor":"江口拓也","language":"日本語"},
   {"character":"両生類の王","work":"私がビーバーになる時","actor":"杉田智和","language":"日本語"},
   {"character":"爬虫類の女王たち","work":"私がビーバーになる時","actor":"NICO（平成フラミンゴ）","language":"日本語"},
+  // Japanese dubbing credits for Turning Red, sourced from Animate Times.
+  {"character":"メイ（メイリン）","work":"私ときどきレッサーパンダ","actor":"佐竹桃華","language":"日本語"},
+  {"character":"ミン","work":"私ときどきレッサーパンダ","actor":"木村佳乃","language":"日本語"},
+  {"character":"ミリアム","work":"私ときどきレッサーパンダ","actor":"関根有咲","language":"日本語"},
+  {"character":"アビー","work":"私ときどきレッサーパンダ","actor":"れいみ","language":"日本語"},
+  {"character":"プリヤ","work":"私ときどきレッサーパンダ","actor":"田村睦心","language":"日本語"},
+  {"character":"ジン","work":"私ときどきレッサーパンダ","actor":"安元洋貴","language":"日本語"},
+  {"character":"メイのおばあちゃん","work":"私ときどきレッサーパンダ","actor":"定岡小百合","language":"日本語"},
+  {"character":"タイラー","work":"私ときどきレッサーパンダ","actor":"木村皐誠","language":"日本語"},
+  {"character":"デヴォン","work":"私ときどきレッサーパンダ","actor":"花江夏樹","language":"日本語"},
 ];
