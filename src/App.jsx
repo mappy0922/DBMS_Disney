@@ -188,6 +188,28 @@ import toyDuckyImage from "../dakki.png";
 import toyBunnyImage from "../bani.png";
 import toyMrPotatoHeadImage from "../mr_poteto.jpg";
 import toyMrsPotatoHeadImage from "../ms_poteto.jpg";
+import elioImage from "../thumb_elio_chara_elio_ab39956a.jpeg";
+import glordonImage from "../thumb_elio_chara_glordon_d62c5662.jpeg";
+import olgaElioImage from "../thumb_elio_chara_olga_32bb3f38.jpeg";
+import grigonImage from "../thumb_elio_chara_grigon_94280f69.jpeg";
+import oooooImage from "../thumb_elio_chara_ooooo_d10bafd9.jpeg";
+import melmacImage from "../thumb_elio_chara_melmac_40f2da98.jpeg";
+import auvaImage from "../thumb_elio_chara_auva_4ff8600c.jpeg";
+import helixElioImage from "../thumb_elio_chara_helix_6ac6b409.jpeg";
+import questaImage from "../thumb_elio_chara_questa_8b3917be.jpeg";
+import tegmenImage from "../thumb_elio_chara_tegmen_e9d7e80d.jpeg";
+import universalUsersManualImage from "../thumb_elio_chara_universal_users_manual_c32c70d7.jpeg";
+import emberImage from "../thumb_my-element_chara_ember_re_92b8e999.jpeg";
+import wadeImage from "../thumb_my-element_chara_wade_re_93c756bf.jpeg";
+import galeImage from "../thumb_my-element_chara_gale_re_a4b4f5d6.jpeg";
+import fernImage from "../thumb_my-element_chara_fern_re_64004698.jpeg";
+import cinderImage from "../sinda.png";
+import bernieImage from "../ba_ni.png";
+import clodImage from "../kuroddo.jpg";
+import alanElementImage from "../aran.jpg";
+import haroldImage from "../harorudo.jpg";
+import brookImage from "../burukku.jpg";
+import lakeImage from "../reiku.jpg";
 
 const characterImages = {
   "フルーク": flukeDoryImage,
@@ -315,6 +337,28 @@ const characterImages = {
   "マック": mackImage,
   "ミス・フリッター": missFritterImage,
   "レッド": redImage,
+  "エリオ": elioImage,
+  "グロードン": glordonImage,
+  "オルガ": olgaElioImage,
+  "グライゴン": grigonImage,
+  "ウゥゥゥゥ": oooooImage,
+  "メルマック": melmacImage,
+  "オーヴァ": auvaImage,
+  "ヘリックス": helixElioImage,
+  "クエスタ": questaImage,
+  "テグメン": tegmenImage,
+  "ユニバーサル・ユーザー・マニュアル": universalUsersManualImage,
+  "エンバー・ルーメン": emberImage,
+  "ウェイド・リップル": wadeImage,
+  "ゲイル・キュミュラス": galeImage,
+  "ファーン": fernImage,
+  "シンダー・ルーメン": cinderImage,
+  "バーニー・ルーメン": bernieImage,
+  "クロッド": clodImage,
+  "アラン": alanElementImage,
+  "ハロルド": haroldImage,
+  "ブルック": brookImage,
+  "レイク": lakeImage,
   "ジョー・ガードナー": soulJoeImage,
   "22番": soul22Image,
   "ジェリー（カウンセラー）": soulCounselorsImage,
