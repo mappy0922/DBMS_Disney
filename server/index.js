@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 const { Pool } = pg;
 const app = express();
 const port = Number(process.env.API_PORT || 3001);
+const corsOrigin = process.env.CORS_ORIGIN?.replace(/\/$/, "");
 const pool = new Pool({
   host: process.env.PGHOST || "localhost",
   port: Number(process.env.PGPORT || 5432),
@@ -18,11 +19,26 @@ const pool = new Pool({
 });
 
 app.use(express.json({ limit: "4mb" }));
+app.use((request, response, next) => {
+  const origin = request.get("origin");
+  if (origin && corsOrigin && origin === corsOrigin) {
+    response.set("Access-Control-Allow-Origin", corsOrigin);
+    response.set("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    response.set("Access-Control-Allow-Headers", "Authorization,Content-Type");
+    response.set("Vary", "Origin");
+  }
+  if (request.method === "OPTIONS") {
+    if (!origin || (corsOrigin && origin === corsOrigin)) return response.sendStatus(204);
+    return response.sendStatus(403);
+  }
+  next();
+});
 
 await pool.query("ALTER TABLE characters ADD COLUMN IF NOT EXISTS name_ja VARCHAR(150)");
 await pool.query("ALTER TABLE works ADD COLUMN IF NOT EXISTS title_ja VARCHAR(200)");
 
 const jwtSecret = process.env.JWT_SECRET;
+const adminCode = process.env.ADMIN_CODE ?? "000";
 if (!jwtSecret) throw new Error("JWT_SECRETを.envに設定してください。");
 
 await pool.query(`
@@ -257,16 +273,82 @@ app.post("/api/auth/login", async (request, response) => {
   }
 });
 
-const requireLogin = (request, response, next) => {
+app.post("/api/auth/admin-login", (request, response) => {
+  if (typeof request.body?.code !== "string" || request.body.code !== adminCode) return response.status(401).json({ error: "管理者コードが正しくありません。" });
+  const token = jwt.sign({ sub: "admin", role: "admin" }, jwtSecret, { expiresIn: "8h" });
+  response.json({ token });
+});
+
+const requireLogin = async (request, response, next) => {
   const token = request.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) return response.status(401).json({ error: "ログインしてください。" });
+  if (!token) return response.status(401).json({ error: "ログインが必要です。" });
   try {
-    request.accountId = jwt.verify(token, jwtSecret).sub;
+    const payload = jwt.verify(token, jwtSecret);
+    if (payload.role === "admin") return response.status(403).json({ error: "この操作にはユーザー権限が必要です。" });
+    if (!/^\d+$/.test(String(payload.sub))) return response.status(401).json({ error: "認証情報が正しくありません。" });
+    const { rows } = await pool.query("SELECT account_id FROM auth_accounts WHERE account_id = $1", [payload.sub]);
+    if (!rows.length) return response.status(401).json({ error: "このアカウントは削除されています。" });
+    request.accountId = payload.sub;
+    request.readOnly = payload.role === "admin-viewer";
     next();
   } catch {
-    response.status(401).json({ error: "ログインの有効期限が切れました。もう一度ログインしてください。" });
+    response.status(401).json({ error: "ログインの有効期限が切れています。" });
   }
 };
+
+const requireWritableLogin = (request, response, next) => {
+  if (request.readOnly) return response.status(403).json({ error: "閲覧専用モードでは変更できません。" });
+  next();
+};
+
+const requireAdmin = (request, response, next) => {
+  const token = request.get("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!token) return response.status(401).json({ error: "管理者ログインが必要です。" });
+  try {
+    const payload = jwt.verify(token, jwtSecret);
+    if (payload.role !== "admin") return response.status(403).json({ error: "管理者権限が必要です。" });
+    next();
+  } catch {
+    response.status(401).json({ error: "管理者ログインの有効期限が切れています。" });
+  }
+};
+
+app.get("/api/admin/users", requireAdmin, async (_request, response) => {
+  try {
+    const { rows } = await pool.query("SELECT account_id AS id, username, email, avatar_data AS avatar, created_at FROM auth_accounts ORDER BY created_at DESC, account_id DESC");
+    response.json(rows);
+  } catch (error) {
+    console.error("Could not list accounts:", error.message);
+    response.status(500).json({ error: "ユーザー一覧を取得できませんでした。" });
+  }
+});
+
+app.post("/api/admin/users/:id/view", requireAdmin, async (request, response) => {
+  const accountId = request.params.id;
+  if (!/^\d+$/.test(accountId)) return response.status(400).json({ error: "ユーザーIDが正しくありません。" });
+  try {
+    const { rows } = await pool.query("SELECT account_id AS id, username AS name, email, avatar_data AS avatar FROM auth_accounts WHERE account_id = $1", [accountId]);
+    if (!rows[0]) return response.status(404).json({ error: "ユーザーが見つかりません。" });
+    const token = jwt.sign({ sub: String(rows[0].id), role: "admin-viewer" }, jwtSecret, { expiresIn: "30m" });
+    response.json({ token, user: rows[0] });
+  } catch (error) {
+    console.error("Could not open account view:", error.message);
+    response.status(500).json({ error: "ユーザー画面を開けませんでした。" });
+  }
+});
+
+app.delete("/api/admin/users/:id", requireAdmin, async (request, response) => {
+  const accountId = request.params.id;
+  if (!/^\d+$/.test(accountId)) return response.status(400).json({ error: "ユーザーIDが正しくありません。" });
+  try {
+    const result = await pool.query("DELETE FROM auth_accounts WHERE account_id = $1", [accountId]);
+    if (!result.rowCount) return response.status(404).json({ error: "ユーザーが見つかりません。" });
+    response.status(204).end();
+  } catch (error) {
+    console.error("Could not delete account:", error.message);
+    response.status(500).json({ error: "ユーザーを削除できませんでした。" });
+  }
+});
 
 await pool.query(`CREATE TABLE IF NOT EXISTS account_favorites (
   account_id BIGINT NOT NULL REFERENCES auth_accounts(account_id) ON DELETE CASCADE,
@@ -274,6 +356,39 @@ await pool.query(`CREATE TABLE IF NOT EXISTS account_favorites (
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (account_id, character_id)
 )`);
+
+await pool.query(`CREATE TABLE IF NOT EXISTS account_app_data (
+  account_id BIGINT PRIMARY KEY REFERENCES auth_accounts(account_id) ON DELETE CASCADE,
+  data JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
+
+const accountDataKeys = new Set(["collections", "userGoods", "reviews", "memo", "tags", "sceneVotes"]);
+app.get("/api/me/data", requireLogin, async (request, response) => {
+  try {
+    const { rows } = await pool.query("SELECT data FROM account_app_data WHERE account_id = $1", [request.accountId]);
+    response.json(rows[0]?.data || {});
+  } catch (error) {
+    console.error("Could not load account data:", error.message);
+    response.status(500).json({ error: "ユーザー情報を読み込めませんでした。" });
+  }
+});
+
+app.patch("/api/me/data", requireLogin, requireWritableLogin, async (request, response) => {
+  const { key, value } = request.body || {};
+  if (!accountDataKeys.has(key) || value === undefined) return response.status(400).json({ error: "保存する情報が正しくありません。" });
+  try {
+    await pool.query(
+      `INSERT INTO account_app_data (account_id, data) VALUES ($1, jsonb_build_object($2::text, $3::jsonb))
+       ON CONFLICT (account_id) DO UPDATE SET data = account_app_data.data || jsonb_build_object($2::text, $3::jsonb), updated_at = CURRENT_TIMESTAMP`,
+      [request.accountId, key, JSON.stringify(value)]
+    );
+    response.status(204).end();
+  } catch (error) {
+    console.error("Could not save account data:", error.message);
+    response.status(500).json({ error: "ユーザー情報をDBに保存できませんでした。" });
+  }
+});
 
 app.get("/api/me/favorites", requireLogin, async (request, response) => {
   try {
@@ -288,7 +403,7 @@ app.get("/api/me/favorites", requireLogin, async (request, response) => {
   }
 });
 
-app.post("/api/me/favorites", requireLogin, async (request, response) => {
+app.post("/api/me/favorites", requireLogin, requireWritableLogin, async (request, response) => {
   const characterId = Number(request.body.characterId);
   if (!Number.isSafeInteger(characterId) || characterId < 1) return response.status(400).json({ error: "キャラクターIDが正しくありません。" });
   try {
@@ -304,7 +419,7 @@ app.post("/api/me/favorites", requireLogin, async (request, response) => {
   }
 });
 
-app.delete("/api/me/favorites/:characterId", requireLogin, async (request, response) => {
+app.delete("/api/me/favorites/:characterId", requireLogin, requireWritableLogin, async (request, response) => {
   const characterId = Number(request.params.characterId);
   if (!Number.isSafeInteger(characterId) || characterId < 1) return response.status(400).json({ error: "キャラクターIDが正しくありません。" });
   try {
@@ -316,7 +431,7 @@ app.delete("/api/me/favorites/:characterId", requireLogin, async (request, respo
   }
 });
 
-app.delete("/api/auth/me", requireLogin, async (request, response) => {
+app.delete("/api/auth/me", requireLogin, requireWritableLogin, async (request, response) => {
   const { password } = request.body || {};
   if (typeof password !== "string" || !password) {
     return response.status(400).json({ error: "本人確認のため、現在のパスワードを入力してください。" });
@@ -334,7 +449,7 @@ app.delete("/api/auth/me", requireLogin, async (request, response) => {
   }
 });
 
-app.put("/api/auth/me", requireLogin, async (request, response) => {
+app.put("/api/auth/me", requireLogin, requireWritableLogin, async (request, response) => {
   const { username, email, currentPassword, password, passwordConfirmation, avatarData } = request.body;
   if (username !== undefined && (typeof username !== "string" || !/^[\p{L}\p{N}_.-]{3,50}$/u.test(username.trim()))) {
     return response.status(400).json({ error: "ユーザー名は3〜50文字で入力してください。" });
@@ -414,7 +529,7 @@ app.get("/api/characters", requireLogin, async (_request, response) => {
   }
 });
 
-app.post("/api/characters", requireLogin, async (request, response) => {
+app.post("/api/characters", requireLogin, requireWritableLogin, async (request, response) => {
   const { name, description = null, personality = null } = request.body;
   if (typeof name !== "string" || !name.trim()) {
     return response.status(400).json({ error: "キャラクター名を入力してください。" });
@@ -433,7 +548,7 @@ app.post("/api/characters", requireLogin, async (request, response) => {
   }
 });
 
-app.put("/api/characters/:id", requireLogin, async (request, response) => {
+app.put("/api/characters/:id", requireLogin, requireWritableLogin, async (request, response) => {
   const id = Number(request.params.id);
   const { name, description = null, personality = null } = request.body;
   if (!Number.isSafeInteger(id) || id < 1) {
@@ -458,7 +573,7 @@ app.put("/api/characters/:id", requireLogin, async (request, response) => {
   }
 });
 
-app.delete("/api/characters/:id", requireLogin, async (request, response) => {
+app.delete("/api/characters/:id", requireLogin, requireWritableLogin, async (request, response) => {
   const id = Number(request.params.id);
   if (!Number.isSafeInteger(id) || id < 1) {
     return response.status(400).json({ error: "IDが正しくありません。" });
